@@ -1,0 +1,45 @@
+<!-- app/templates/estadisticas.html -->
+
+{% extends "base.html" %}
+
+{% block title %}Estadísticas de Ventas{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_productos.css') }}">
+{% endblock %}
+
+{% block contenido %}
+<div class="container">
+    <header>
+        <h1 class="text-center">Estadísticas de Ventas</h1>
+    </header>
+    <main>
+        <section>
+            <h2>Resumen</h2>
+            <div class="stats-container">
+                <div class="stat-item">
+                    <h3>Total de Ventas</h3>
+                    <p>{{ stats.total_ventas }}</p>
+                </div>
+                <div class="stat-item">
+                    <h3>Ingresos Totales</h3>
+                    <p>S/ {{ stats.ingresos_totales }}</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Acciones</h2>
+            <p>Puedes revisar tus productos o ver reportes más detallados:</p>
+            <ul>
+                {% if current_user.role == 'admin' %}
+                    <li><a href="{{ url_for('admin.gestionar_productos') }}">Gestionar Productos</a></li>
+                    <li><a href="{{ url_for('admin.admin_canjes') }}">Administrar Canjes</a></li>
+                {% elif current_user.role == 'vendedor' %}
+                    <li><a href="{{ url_for('vendedor.gestionar_productos_vendedor') }}">Mis Productos</a></li>
+                    <li><a href="{{ url_for('vendedor.reportes') }}">Ver Reportes Detallados</a></li>
+                {% endif %}
+            </ul>
+        </section>
+    </main>
+</div>
+{% endblock %}

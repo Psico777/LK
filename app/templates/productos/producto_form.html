@@ -1,0 +1,109 @@
+<!-- app/templates/productos/producto_form.html -->
+
+{% extends 'base.html' %}
+
+{% block titulo %}Guardar Producto{% endblock %}
+
+{% block contenido %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/products.css') }}">
+
+<section class="producto-form">
+    <h2>Guardar Producto</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            {{ form.nombre.label }}<br>
+            {{ form.nombre(size=32, class="form-control") }}
+            {% for error in form.nombre.errors %}
+                <span class="text-danger">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.descripcion.label }}<br>
+            {{ form.descripcion(class="form-control") }}
+            {% for error in form.descripcion.errors %}
+                <span class="text-danger">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.precio.label }}<br>
+            {{ form.precio(class="form-control") }}
+            {% for error in form.precio.errors %}
+                <span class="text-danger">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.categoria.label }}<br>
+            {{ form.categoria(class="form-control", id="categoria-select") }}
+            {% for error in form.categoria.errors %}
+                <span class="text-danger">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.subcategoria.label }}<br>
+            {{ form.subcategoria(class="form-control", id="subcategoria-select") }}
+            {% for error in form.subcategoria.errors %}
+                <span class="text-danger">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.stock.label }}<br>
+            {{ form.stock(class="form-control") }}
+            {% for error in form.stock.errors %}
+                <span class="text-danger">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.imagen.label }}<br>
+            {{ form.imagen(class="form-control-file") }}
+            {% for error in form.imagen.errors %}
+                <span class="text-danger">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.submit(class="btn btn-primary") }}
+        </div>
+    </form>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const categoriaSelect = document.getElementById('categoria-select');
+        const subcategoriaSelect = document.getElementById('subcategoria-select');
+
+        categoriaSelect.addEventListener('change', function() {
+            const categoria = this.value;
+            fetch(`/productos/subcategorias/${categoria}`)
+                .then(response => response.json())
+                .then(data => {
+                    // Limpiar opciones existentes
+                    subcategoriaSelect.innerHTML = '';
+                    // Añadir una opción por defecto
+                    const defaultOption = document.createElement('option');
+                    defaultOption.value = '';
+                    defaultOption.text = 'Seleccione una subcategoría';
+                    subcategoriaSelect.appendChild(defaultOption);
+                    // Añadir nuevas opciones
+                    data.forEach(function(subcategoria) {
+                        const option = document.createElement('option');
+                        option.value = subcategoria;
+                        option.text = subcategoria;
+                        subcategoriaSelect.appendChild(option);
+                    });
+                })
+                .catch(error => console.error('Error al cargar subcategorías:', error));
+        });
+
+        // Trigger change event on page load to populate subcategorias if categoria preseleccionada
+        categoriaSelect.dispatchEvent(new Event('change'));
+    });
+</script>
+{% endblock %}

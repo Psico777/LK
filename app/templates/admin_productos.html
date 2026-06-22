@@ -1,0 +1,149 @@
+<!-- app/templates/admin_productos.html -->
+{% extends "base.html" %}
+{% block titulo %}Gestionar Productos{% endblock %}
+{% block contenido %}
+<!-- Enlace al CSS específico de gestionar productos -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_productos.css') }}">
+
+<section class="admin-productos">
+    <h2>Gestionar Productos</h2>
+    
+    <!-- Formulario para Añadir Producto -->
+    <form method="POST" enctype="multipart/form-data" action="{{ url_for('admin.gestionar_productos') }}">
+        {{ form.hidden_tag() }}
+        
+        <h3>Añadir Nuevo Producto</h3>
+        
+        <div class="form-group">
+            {{ form.nombre.label }}
+            {{ form.nombre(class="form-control") }}
+            {% for error in form.nombre.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.descripcion.label }}
+            {{ form.descripcion(class="form-control") }}
+            {% for error in form.descripcion.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.precio.label }}
+            {{ form.precio(class="form-control") }}
+            {% for error in form.precio.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.categoria.label }}
+            {{ form.categoria(class="form-control", id="categoria") }}
+            {% for error in form.categoria.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.subcategoria.label }}
+            {{ form.subcategoria(class="form-control", id="subcategoria") }}
+            {% for error in form.subcategoria.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.stock.label }}
+            {{ form.stock(class="form-control") }}
+            {% for error in form.stock.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.imagen.label }}
+            {{ form.imagen(class="form-control") }}
+            {% for error in form.imagen.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.submit(class="btn-submit") }}
+        </div>
+    </form>
+
+    <!-- Tabla de Productos Existentes con Contenedor Scrollable -->
+    <h3>Productos Existentes</h3>
+    <div class="table-responsive">
+        <table class="tabla-productos">
+            <thead>
+                <tr>
+                    <th>Imagen</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Precio</th>
+                    <th>Categoría</th>
+                    <th>Subcategoría</th>
+                    <th>Stock</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for producto in productos %}
+                <tr>
+                    <td>
+                        <img src="{{ url_for('static', filename='img/productos/' ~ producto.imagen) }}" 
+                             alt="{{ producto.nombre }}" 
+                             class="img-producto">
+                    </td>
+                    <td>{{ producto.nombre }}</td>
+                    <td>{{ producto.descripcion }}</td>
+                    <td>S/.{{ '%.2f'|format(producto.precio) }}</td>
+                    <td>{{ producto.categoria.capitalize() }}</td>
+                    <td>{{ producto.subcategoria.capitalize() }}</td>
+                    <td>{{ producto.stock }}</td>
+                    <td>
+                        <a href="{{ url_for('admin.editar_producto', producto_id=producto.id) }}" class="btn-editar">Editar</a>
+                        <form method="POST" action="{{ url_for('admin.eliminar_producto', producto_id=producto.id) }}" style="display:inline;">
+                            <button type="submit" class="btn-eliminar" onclick="return confirm('¿Estás seguro de eliminar este producto?');">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- JavaScript para Actualizar Subcategorías Dinámicamente -->
+<script>
+    // Asegurarse de que 'subcategorias' esté definido; si no, usar un objeto vacío
+    const subcategorias = {{ subcategorias | tojson | default({}) }};
+    const categoriaSelect = document.getElementById('categoria');
+    const subcategoriaSelect = document.getElementById('subcategoria');
+
+    categoriaSelect.addEventListener('change', function() {
+        const selectedCategoria = this.value;
+        const options = subcategorias[selectedCategoria] || [];
+
+        // Limpiar las opciones actuales
+        subcategoriaSelect.innerHTML = '';
+
+        // Agregar las nuevas opciones
+        options.forEach(function(sub) {
+            const option = document.createElement('option');
+            option.value = sub.toLowerCase().replace(' ', '_');
+            option.text = sub;
+            subcategoriaSelect.add(option);
+        });
+    });
+
+    // Disparar el evento al cargar la página para establecer las subcategorías iniciales
+    window.addEventListener('load', function() {
+        categoriaSelect.dispatchEvent(new Event('change'));
+    });
+</script>
+{% endblock %}

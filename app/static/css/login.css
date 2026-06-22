@@ -1,0 +1,204 @@
+/* app/static/css/login.css */
+
+/* =========================
+   Estilos Específicos para el Formulario de Login
+========================= */
+
+/* Contenedor Principal del Formulario de Login */
+.formulario-login {
+    max-width: 400px; /* Ancho máximo adecuado */
+    width: 90%; /* Ancho relativo que no excede el contenedor padre */
+    padding: var(--spacing-large); /* Padding válido */
+    background-color: var(--color-fondo-secundario);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin: var(--spacing-medium) auto; /* Centrado horizontal */
+    /* Eliminamos cualquier altura fija para permitir que el contenido fluya naturalmente */
+}
+
+/* Efecto de Elevación al Hover */
+.formulario-login:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Título del Formulario */
+.formulario-login h2 {
+    text-align: center;
+    color: var(--color-texto);
+    margin-bottom: var(--spacing-large);
+    font-size: 1.8rem;
+}
+
+/* Formulario */
+.login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Campos del Formulario */
+.campo-formulario {
+    margin-bottom: var(--spacing-medium);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Etiquetas */
+.campo-formulario label {
+    margin-bottom: 4px;
+    color: var(--color-texto-secundario);
+    font-size: 1rem;
+}
+
+/* Campos de Entrada */
+.input-form {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background-color: #fff;
+    color: var(--color-texto);
+}
+
+.input-form:focus {
+    border-color: var(--color-primario);
+    outline: none;
+    box-shadow: 0 0 5px var(--color-primario);
+}
+
+/* Checkbox */
+.form-check {
+    display: flex;
+    align-items: center;
+}
+
+.input-check {
+    margin-right: var(--spacing-small);
+    width: 16px;
+    height: 16px;
+}
+
+.label-check {
+    font-size: 0.95rem;
+    color: var(--color-texto-secundario);
+}
+
+/* Botón de Envío */
+.btn-submit {
+    padding: 12px;
+    background: var(--gradient-primario);
+    border: none;
+    border-radius: var(--border-radius);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.btn-submit:hover {
+    background: var(--gradient-acento);
+    transform: scale(1.02);
+}
+
+/* Mensajes de Error */
+.error-message {
+    color: var(--color-error);
+    font-size: 0.875rem;
+    margin-top: 4px;
+}
+
+/* Enlaces de Ayuda */
+.enlaces-login {
+    text-align: center;
+    margin-top: var(--spacing-medium);
+}
+
+.enlaces-login .enlace {
+    color: var(--color-primario);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.enlaces-login .enlace:hover {
+    color: var(--color-hover);
+    text-decoration: underline;
+}
+
+/* =========================
+   Responsividad
+========================= */
+
+/* Para dispositivos con ancho superior a 1920px (pantallas grandes) */
+@media (min-width: 1920px) {
+    .formulario-login {
+        max-width: 500px;
+        padding: var(--spacing-large);
+    }
+
+    .formulario-login h2 {
+        font-size: 2rem;
+    }
+
+    .input-form {
+        font-size: 1.1rem;
+    }
+
+    .btn-submit {
+        font-size: 1.1rem;
+    }
+
+    .enlaces-login .enlace {
+        font-size: 1rem;
+    }
+}
+
+/* Para dispositivos con ancho entre 601px y 1920px (tablets y desktops) */
+@media (min-width: 601px) and (max-width: 1920px) {
+    .formulario-login {
+        max-width: 450px;
+        padding: calc(var(--spacing-medium) + 8px);
+    }
+
+    .formulario-login h2 {
+        font-size: 1.75rem;
+    }
+
+    .input-form {
+        font-size: 1rem;
+    }
+
+    .btn-submit {
+        font-size: 1rem;
+    }
+
+    .enlaces-login .enlace {
+        font-size: 0.95rem;
+    }
+}
+
+/* Para dispositivos móviles (hasta 600px) */
+@media (max-width: 600px) {
+    .formulario-login {
+        padding: var(--spacing-medium);
+    }
+
+    .formulario-login h2 {
+        font-size: 1.5rem;
+    }
+
+    .input-form {
+        font-size: 0.95rem;
+    }
+
+    .btn-submit {
+        font-size: 0.95rem;
+    }
+
+    .enlaces-login .enlace {
+        font-size: 0.9rem;
+    }
+}

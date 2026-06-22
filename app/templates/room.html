@@ -1,0 +1,48 @@
+<!-- app/templates/room.html -->
+
+{% extends "base.html" %}
+{% block contenido %}
+  <h2>Sala: {{ room.name }}</h2>
+  <div id="chat">
+    <ul id="messages">
+      {% for message in messages %}
+        <li><strong>{{ message.user.nombre }}:</strong> {{ message.content }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <form id="chat-form">
+    <input type="text" id="message" autocomplete="off" placeholder="Escribe tu mensaje...">
+    <button type="submit">Enviar</button>
+  </form>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.1/socket.io.min.js"></script>
+<script type="text/javascript">
+    var socket = io();
+
+    // Funcionalidad para el chat grupal
+    var room = "{{ room.name }}";
+
+    socket.emit('join', {'room': room});
+
+    socket.on('status', function(data){
+        var li = document.createElement("li");
+        li.innerHTML = "<em>" + data.msg + "</em>";
+        document.getElementById("messages").appendChild(li);
+    });
+
+    socket.on('message', function(data){
+        var li = document.createElement("li");
+        li.innerHTML = "<strong>" + data.msg.split(':')[0] + ":</strong> " + data.msg.split(':')[1];
+        document.getElementById("messages").appendChild(li);
+    });
+
+    document.getElementById('chat-form').addEventListener('submit', function(e){
+        e.preventDefault();
+        var message = document.getElementById('message').value;
+        socket.emit('message', {'msg': message, 'room': room});
+        document.getElementById('message').value = '';
+    });
+</script>
+{% endblock %}

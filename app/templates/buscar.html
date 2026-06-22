@@ -1,0 +1,67 @@
+<!-- buscar.html -->
+
+{% extends 'base.html' %}
+
+{% block title %}Buscar Productos{% endblock %}
+
+{% block contenido %}
+<div class="buscar-container">
+    <h1>Buscar Productos</h1>
+    <h3>Resultados de Búsqueda para "{{ search_query }}"</h3>
+    <p>Utiliza la barra de búsqueda para encontrar productos disponibles.</p>
+    <!-- Barra de Búsqueda y Ordenamiento -->
+    <div class="search-bar">
+        <form action="{{ url_for('productos.buscar') }}" method="get" autocomplete="off">
+            <input type="text" id="search-input" name="search" placeholder="Buscar productos..." value="{{ search_query }}">
+            <div id="autocomplete-list" class="autocomplete-items"></div>
+            
+            <select name="ordenar">
+                <option value="nombre_asc" {% if sort_option == 'nombre_asc' %}selected{% endif %}>Nombre A-Z</option>
+                <option value="nombre_desc" {% if sort_option == 'nombre_desc' %}selected{% endif %}>Nombre Z-A</option>
+                <option value="precio_asc" {% if sort_option == 'precio_asc' %}selected{% endif %}>Precio Ascendente</option>
+                <option value="precio_desc" {% if sort_option == 'precio_desc' %}selected{% endif %}>Precio Descendente</option>
+                <!-- Agrega más opciones de ordenamiento si es necesario -->
+            </select>
+            
+            <button type="submit">Buscar</button>
+        </form>
+    </div>
+    
+    {% if productos %}
+        <div class="resultados">
+            {% for producto in productos %}
+                <div class="tarjeta-producto">
+                    <img src="{{ url_for('static', filename='img/productos/' ~ producto.imagen) }}" alt="{{ producto.nombre }}">
+                    <div class="info-producto">
+                        <h2>{{ producto.nombre }}</h2>
+                        <p>{{ producto.descripcion }}</p>
+                        <div class="precio">S/.{{ producto.precio }}</div>
+                        <a href="{{ url_for('productos.detalle_producto', producto_id=producto.id, slug=producto.slug) }}" class="btn-detalle">Ver Detalle</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Paginación -->
+        <div class="paginacion">
+            {% if pagina_actual > 1 %}
+                <a href="{{ url_for('main.buscar', search=search_query, categoria=categoria, subcategoria=subcategoria, ordenar=sort_option, pagina=pagina_actual - 1) }}">Anterior</a>
+            {% endif %}
+            
+            {% for pagina in paginas %}
+                {% if pagina == pagina_actual %}
+                    <a href="#" class="activo">{{ pagina }}</a>
+                {% else %}
+                    <a href="{{ url_for('main.buscar', search=search_query, categoria=categoria, subcategoria=subcategoria, ordenar=sort_option, pagina=pagina) }}">{{ pagina }}</a>
+                {% endif %}
+            {% endfor %}
+            
+            {% if pagina_actual < total_paginas %}
+                <a href="{{ url_for('main.buscar', search=search_query, categoria=categoria, subcategoria=subcategoria, ordenar=sort_option, pagina=pagina_actual + 1) }}">Siguiente</a>
+            {% endif %}
+        </div>
+    {% else %}
+        <p>No se encontraron resultados para tu búsqueda.</p>
+    {% endif %}
+</div>
+{% endblock %}

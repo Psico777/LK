@@ -1,0 +1,41 @@
+<!-- templates/admin_canjes.html -->
+{% extends 'base.html' %}
+
+{% block titulo %}Canjes Pendientes{% endblock %}
+
+{% block contenido %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admincanje.css') }}">
+<section class="admin-canjes">
+    <h2>Canjes Pendientes</h2>
+
+    {% if canjes %}
+        <table class="tabla-canjes-pendientes">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Usuario</th>
+                    <th>Puntos a Canjear</th>
+                    <th>Fecha</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for canje in canjes %}
+                    <tr>
+                        <td>{{ canje.id }}</td>
+                        <td>{{ canje.nombre }}</td>
+                        <td>{{ canje.puntos_canjear }}</td>
+                        <td>{{ canje.fecha }}</td>
+                        <td>
+                            <a href="{{ url_for('admin.aprobar_canje', canje_id=canje.id) }}" class="btn-aprobar">Aprobar</a>
+                            <a href="{{ url_for('admin.rechazar_canje', canje_id=canje.id) }}" class="btn-rechazar">Rechazar</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No hay canjes pendientes por aprobar.</p>
+    {% endif %}
+</section>
+{% endblock %}

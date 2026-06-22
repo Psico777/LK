@@ -1,0 +1,406 @@
+CONSIDERACIONES IMPORNTANTES PARA LA ENTREGA DEL TRABAJO
+
+● 
+
+● NO UTILIZAR BOOSTRAP, JQUERY U OTROS FRAMEWORKS YA PROGRAMADOS. NO DEBE 
+CLONAR EL CÓDIGO DEL SITIO WEB DE LA PLANTILLA.
+
+
+
+
+La actividad tiene como objetivo:
+• Diseñar e implementar un carrusel interactivo que se autoejecute al cargar la página.
+• Crear un menú hamburguesa responsive utilizando HTML, CSS y JavaScript.
+• Adaptar las páginas del proyecto a diferentes breakpoints para una correcta visualización en 
+distintos dispositivos.
+• Publicar el proyecto en un hosting gratuito y documentar el proceso
+DESARROLLO DE LA ACTIVIDAD:
+1) Carrusel o Slider con 4 imágenes (03 PUNTOS):
+Implementar un carrusel que incluya:
+• Cuatro imágenes que se cambien automáticamente cada 3 segundos.
+• Controles para avanzar y retroceder entre las imágenes.
+• Uso de HTML, CSS y JavaScript (sin librerías externas como Bootstrap o jQuery)
+Requerimientos:
+• El carrusel debe autoejecutarse al cargar la página.
+• Las imágenes deben ser responsivas.
+2) Menú Hamburguesa Responsive (03 PUNTOS).
+Crear un menú de navegación que incluya:
+• Un botón tipo "hamburguesa" visible en dispositivos de ancho menor a 768px.
+• Menú desplegable al hacer clic en el botón.
+• El menú debe desaparecer al seleccionar una opción o hacer clic fuera de él.
+Requerimientos:
+• Diseñar con CSS y JavaScript puro.
+• Funcionalidad responsive, cambiando a un menú horizontal en dispositivos de más de 
+768px.
+3) Adaptar las páginas a breakpoints CSS (05 PUNTOS):
+Implementar CSS media queries para ajustar las páginas del proyecto a los siguientes 
+breakpoints:
+• 480px: Versión móvil.
+• 768px: Versión tablet.
+• 1024px: Versión laptop pequeña.
+• 1200px: Pantallas más grandes.
+Requerimientos:
+• Todas las secciones del proyecto deben ajustarse correctamente a los diferentes 
+breakpoints.
+• Ajustar fuentes, márgenes, tamaños de imágenes y disposición de elementos según 
+corresponda.
+4) Publicación del proyecto en un hosting gratuito (01 PUNTO):
+Subir el proyecto a un hosting gratuito, por ejemplo:
+• Netlify
+• GitHub Pages
+• Vercel
+index.html
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Necesario para el diseño web responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Título de la página -->
+    <title>MobiTech Solutions</title>
+    
+    <!-- Vinculación a la hoja de estilos externa -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Cabecera con barra de navegación -->
+    <header id="cabecera">
+        <nav>
+            <div class="logo">
+                <a href="atf1-desarrollo-movil.html">
+                 <img src="imagenesdemo/logo.png" alt="mobiletech" class="imgfluid">
+                </a>
+            </div>
+            <!-- lista de menu para la navegacion  -->
+            <ul>
+                <li><a href="#"> <i class="fa-solid fa-house"></i> Inicio</a></li>
+                <li><a href="#"> <i class="fa-solid fa-screwdriver-wrench"></i> Servicios</a></li>
+                <li><a href="#"> <i class="fa-solid fa-folder"></i> Portafolio</a></li>
+                <li><a href="#"> <i class="fa-solid fa-pencil"></i> Blog</a></li>
+                <li><a href="#"> <i class="fa-solid fa-phone"></i> Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Sección imagen del banner -->
+    <section id="banner">
+        <img src="imagenesdemo/banner1.jpg" alt="Aplicaciones en funcionamiento" class=".imgfluid">
+    </section>
+     <!-- Sección de Nosotros -->
+     <section id="nosotros" class="espaciado">
+        <div class="contenedor">
+            <h2>Nosotros</h2>
+            <div class="contenido-nosotros">
+                <div class="texto-nosotros">
+                    <p>En MobiTech Solutions, creemos que la tecnología móvil es la clave para el futuro del negocio. Nuestro equipo, compuesto por desarrolladores expertos, diseñadores creativos y estrategas tecnológicos, trabaja con pasión para crear aplicaciones móviles que no solo sean funcionales, sino que también mejoren la vida de las personas y potencien los negocios.</p>
+                    <p>Con años de experiencia en el desarrollo de aplicaciones móviles para iOS y Android, hemos ayudado a empresas de diversas industrias a digitalizar sus procesos, mejorar la experiencia de sus usuarios y lograr sus objetivos comerciales. Nuestro enfoque centrado en el cliente y nuestro compromiso con la calidad nos permiten ofrecer productos que no solo cumplen, sino que superan las expectativas.</p>
+                </div>
+                <div class="imagen-nosotros">
+                    <img src="imagenesdemo/imagen8.jpg" alt="Nosotros" />
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Sección de Servicios -->
+    <section id="servicios">
+        <h2>Servicios que Ofrecemos</h2>
+        <div class="services-container">
+            <div class="service-box">
+                <h4>Desarrollo de aplicaciones móviles para iOS y Android</h4>
+                <p>Creamos aplicaciones nativas optimizadas para ambos sistemas, asegurando rendimiento y experiencia de usuario desde la conceptualización hasta el lanzamiento.</p>
+            </div>
+            <div class="service-box">
+                <h4>Diseño UX/UI de aplicaciones móviles</h4>
+                <p>Diseñamos interfaces de usuario intuitivas y atractivas basadas en investigaciones y pruebas de usuario, mejorando la interacción y usabilidad.</p>
+            </div>
+        </div>
+        <div class="services-container">
+            <div class="service-box">
+                <h4>Mantenimiento y soporte de apps</h4>
+                <p>Ofrecemos servicios de actualización y soporte técnico continuo para asegurar que la app funcione de manera óptima a largo plazo.</p>
+            </div>
+            <div class="service-box">
+                 <h4>Integración de tecnologías emergentes</h4>
+                 <p>Incorporamos IA, blockchain e IoT para desarrollar aplicaciones innovadoras y futuras.</p>   
+            </div>
+            <div class="service-box">
+                <h4>Consultoría en desarrollo móvil</h4>
+                <p>Asesoramiento estratégico para definir las mejores soluciones móviles alineadas con los objetivos comerciales.</p>
+            </div>
+        </div>
+    </section>
+ <!-- seccion de procesos de trabajo -->
+    <section id="trabajo">
+        <h2>Proceso de trabajo</h2>
+        <div class="trabajo-container">
+            <div class="trabajo-box">
+                <h4>Descubrimiento y estrategia</h4>
+                <p>Nos reunimos con el cliente para entender sus necesidades, definir objetivos y trazar una estrategia de desarrollo.</p>    
+            </div>
+            <div class="trabajo-box">
+                <h4>Diseño</h4>
+                <p>Creamos wireframes y prototipos para asegurar una experiencia fluida e intuitiva antes de iniciar la programación.</p>
+            </div>
+        </div>
+        <div class="trabajo-container">
+            <div class="imagen-trabajo">
+                <img src="imagenesdemo/imagen3.jpg" alt="Trabajo" />
+            </div>
+            <div class="imagen-trabajo">
+                <img src="imagenesdemo/imagen7.jpg" alt="Trabajo" />
+            </div>
+            <div class="imagen-trabajo">
+                <img src="imagenesdemo/imagen4.jpg" alt="Trabajo" />
+            </div>
+        </div>
+        <div class="trabajo-container">  
+            <div class="trabajo-box">
+                <h4>Desarrollo</h4>
+                <p>Codificamos y damos vida a la aplicación, garantizando estabilidad, escalabilidad y rendimiento.</p>
+            </div>
+            <div class="trabajo-box">
+                <h4>Lanzamiento</h4>
+                <p>Publicamos la app en App Store y Google Play, y proporcionamos soporte post-lanzamiento para asegurar su correcto funcionamiento.</p>
+            </div>
+        </div>
+    </section>
+    <section id="trabajadores" class="espaciado fondo-proyectos">
+        <div class="texto-nosotros">
+            <h2>Nuestros trabajadores destacados</h2>
+            <p>Nuestros ingenieros y tecnicos lo cual hace que tus productos sean mejor </p>
+            <div class="row del-padded">
+                <div class="imagen-nosotros nosotros-padre col col-33 ocultar-desborde">
+                    <img src="imagenesdemo/inge-1.jpg" alt="" class="imgfluid">
+                    <div class="nosotros-hijo">
+                        <p>Ingeniero Especializado en software</p>
+                    </div>
+                <h3>Jose Luis Valverde</h3>
+                </div>
+                <div class="imagen-nosotros nosotros-padre col col-33 ocultar-desborde">
+                    <img src="imagenesdemo/inge-2.jpg" alt="" class="imgfluid">
+                    <div class="nosotros-hijo">
+                        <p>Ingeniero Especializado en software</p>
+                    </div>
+                    <h3>Juan Carlos Viñedos</h3>
+                </div>
+                <div class="imagen-nosotros nosotros-padre col col-33 ocultar-desborde">
+                    <img src="imagenesdemo/inge-3.jpg" alt="" class="imgfluid">
+                    <div class="nosotros-hijo">
+                        <p>Ingeniero Especializado en creacion de pagina web</p>
+                    </div>
+                    <h3>Miguel Angel Salvador</h3>
+                </div>
+                <div class="imagen-nosotros nosotros-padre col col-33 ocultar-desborde">
+                    <img src="imagenesdemo/reparador-1.jpg" alt="" class="imgfluid">
+                    <div class="nosotros-hijo">
+                        <p>Tecnico en Hardware</p>
+                    </div>
+                    <h3>Ruben Diego Villanueva</h3>
+                </div>
+                <div class="imagen-nosotros nosotros-padre col col-33 ocultar-desborde">
+                    <img src="imagenesdemo/reparador-2.jpg" alt="" class="imgfluid">
+                    <div class="nosotros-hijo">
+                        <p>Tecnico en reparacion de Apps</p>
+                    </div>
+                    <h3>Erick Fabian Moscoso</h3>
+                </div> 
+                <div class="imagen-nosotros nosotros-padre col col-33 ocultar-desborde">
+                    <img src="imagenesdemo/reparador-3.jpg" alt="" class="imgfluid">
+                    <div class="nosotros-hijo">
+                        <p>Tecnico en reparacion de Apps</p>
+                    </div>
+                    <h3>Eduardo Adrian Mancias</h3>
+                </div>
+                <div class="imagen-nosotros nosotros-padre col col-33 ocultar-desborde">
+                    <img src="imagenesdemo/inge-4.jpg" alt="" class="imgfluid">
+                    <div class="nosotros-hijo">
+                        <p>Ingeniera de sistemas</p>
+                    </div>
+                    <h3>Ana Maria Sanchez</h3>
+                </div>
+                <div class="imagen-nosotros nosotros-padre col col-33 ocultar-desborde">
+                    <img src="imagenesdemo/inge-5.jpg" alt="" class="imgfluid">
+                    <div class="nosotros-hijo">
+                        <p>Ingeniera de software</p>
+                    </div>
+                    <h3>Lucia Fabiana Hernandez</h3>
+                </div>
+                <div class="imagen-nosotros nosotros-padre col col-33 ocultar-desborde">
+                    <img src="imagenesdemo/inge-6.jpg" alt="" class="imgfluid">
+                    <div class="nosotros-hijo">
+                        <p>Ingeniero especializado en </p>
+                    </div>
+                    <h3>Victor Manuel Portugal</h3>
+                </div>
+                <div class="imagen-nosotros nosotros-padre col col-33 ocultar-desborde">
+                    <img src="imagenesdemo/tecnico-1.jpg" alt="" class="imgfluid">
+                    <div class="nosotros-hijo">
+                        <p>Tecnico en desarrollo de Hardware</p>
+                    </div>
+                    <h3>Lucas Antonio Lee</h3>
+                </div>
+                <div class="imagen-nosotros nosotros-padre col col-33 ocultar-desborde">
+                    <img src="imagenesdemo/tecnico-2.jpg" alt="" class="imgfluid">
+                    <div class="nosotros-hijo">
+                        <p>Tecnico especialista en</p>
+                    </div>
+                    <h3>Camila Dayana Flores</h3>
+                </div>
+                <div class="imagen-nosotros nosotros-padre col col-33 ocultar-desborde">
+                    <img src="imagenesdemo/tecnico-3.jpg" alt="" class="imgfluid">
+                    <div class="nosotros-hijo">
+                        <p>Tecnico de instalacion</p>
+                    </div>
+                    <h3>Jorge Andres Barraza</h3>
+                </div>
+            </div>
+        </div>
+
+    </section>
+<!-- seccion de procesos de portafolio -->
+    <section id="portafolio">
+        <h2>Proyectos recientes</h2>
+        <div class="portafolio-container">
+            <div class="portafolio-box">
+                <h4>Aplicación de Gestión de Tareas</h4>
+                <p>Sistema intuitivo para organizar y priorizar tareas, ideal para equipos remotos, con notificaciones automáticas y opciones de colaboración.</p>
+            </div>
+            <div class="portafolio-box">
+                <h4>Plataforma de eCommerce</h4>
+                <p>Sistema de ventas online con una experiencia de compra ágil y segura, seguimiento de pedidos, pasarelas de pago y administración de inventario.</p>
+            </div>
+            <div class="portafolio-box">
+                <h4>App de Fitness Personalizado</h4>
+                <p>Aplicación de seguimiento de actividad física y nutrición con planes personalizados para ayudar a los usuarios a alcanzar sus objetivos de salud.</p>
+            </div>
+            <div class="trabajo-container">
+                <div class="imagen-trabajo">
+                    <img src="imagenesdemo/imagen8.jpg" alt="Trabajo" />
+                </div>
+                <div class="imagen-trabajo">
+                    <img src="imagenesdemo/imagen9.jpg" alt="Trabajo" />
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- seccion de procesos de testimonios -->
+    <section id="testimonios" class="contenedor">
+        <h2>Lo que Dicen Nuestros Clientes</h2>
+        <div  class="contenedor">
+            <div class="portafolio-box">
+                <p>"Gracias a la app que desarrollaron, hemos mejorado nuestra productividad en un 30%. El equipo fue muy profesional y cumplió con todos los plazos". — Carlos Gómez, CEO de Gestión Empresarial</p>
+                <p>"El diseño de nuestra aplicación fue impecable. Nos ayudaron a crear una plataforma que no solo se ve increíble, sino que también es fácil de usar para nuestros clientes". — María Rodríguez, Directora de Marketing en Tienda Express.</p>
+            </div>
+        </div>
+    </section>
+  <!-- seccion empresa -->
+  <section id="empresa">
+        <div class="row">
+           <div class="col fondo-empresa">
+               <h3 class="titulo-foto-empresa">UX/UI</h3>
+          </div>  
+
+          <div class="col espaciado">
+            <div class="contenedor">
+                <h2>UX/UI</h2>
+                <p class="texto-empresa"><span class="texto-empresa-resaltado">La tendencia</span> que revolucionó, <br>
+                    <span class="texto-empresa-resaltado">el diseño,</span> a las<br>
+                    empresas<span class="texto-empresa-resaltado"> y</span> que <br>
+                    sigue <span class="texto-empresa-resaltado">en</span><br>
+                    <span class="texto-empresa-resaltado">alza.</span>
+                </p>
+            </div>
+        </div>
+   </section>
+<!-- seccion de procesos articulos -->
+    <section id="blog">
+        <div class="contenedor">
+            <div class="articulos-box">
+                <h2>Últimos Artículos</h2>
+                <h4>Las 5 Tendencias de Desarrollo Móvil en 2024</h4>
+                <p>Destaca las tecnologías emergentes, desde aplicaciones basadas en IA hasta el auge del 5G.</p>
+                <p>Cómo una App puede Impulsar tu Negocio: Análisis de cómo una app personalizada puede transformar la interacción de las empresas con sus clientes, optimizando procesos y mejorando la experiencia del usuario.</p>
+            </div>
+        </div>
+    </section>
+<!-- seccion de procesos de formulario -->  
+    <section id="formulario" class="contenedor">
+        <h2>Formulario</h2>
+        <div class="services-container">
+            <div class="service-box">
+                <h4>Formulario de contacto</h4>
+                <p> Incluye un formulario simple para que los visitantes soliciten información o inicien su proyecto.</p>
+            </div>
+            <div class="service-box">
+                <h4>Campos básicos</h4>
+                <p>nombre, correo electrónico, mensaje.</p>
+            </div>
+        </div>
+    </section>
+    <!-- Sección Acerca de Nosotros -->
+    <section id="about" class="contenedor">
+        
+        <div>
+            <h2>Somos la mejor agencia de desarrollo de aplicaciones móviles para iOS y Android en Perú</h2>
+            <p>Ofrecemos servicios de marketing y consultoría con más de 20 años de experiencia.</p>
+        </div>
+        <div>
+            <div class="imagen-trabajo">
+            <img src="imagenesdemo/bannerpie.jpg" alt="circuito" class="imgfluid">
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pie de página -->
+    <!-- Protección de derechos de la empresa y las normativas legales. -->
+    <footer id="pie" class="espaciado">
+        <div class="contenedorpie">
+            <div class="row">
+                <span>&copy; Copyright y politicas de privacidad</span>
+                <div>
+                    <a title="Síguenos en Facebook" href="https://www.facebook.com/UTP.Peru/" target="_blank"><i class="fa-brands fa-facebook icono-rs"></i></a>
+                    <a title="Síguenos en Instagram" href="https://www.instagram.com/universidadutp/" target="_blank"><i class="fa-brands fa-instagram icono-rs"></i></a>
+                    <a title="Síguenos en Youtube" href="https://www.youtube.com/channel/UCLQEBv7WN0SgOFD_nRLraRQ" target="_blank"><i class="fa-brands fa-youtube icono-rs"></i></a>
+              </div>
+           </div>
+        </div>
+    </footer>
+</body>
+</html>
+
+
+style.css
+
+/* Vincular las hojas de estilos con fuentes externas de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* Vincular las hojas de estilos con la biblioteca de iconos de font-awesome 6.6 */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css');
+
+/* Paleta de colores */
+:root {
+    --color1: #f94d1c;
+    --color2: #FFFFFF;
+    --color3: #161735;
+    --color4: #68686a;
+    --color5: #bfbfbf;
+    --fondo-nostros: rgba(22, 23, 53, 0.5);
+
+    /* tipos de fuentes */
+    --fuente1: "Poppins", sans-serif;
+    --fuente2: "Libre Franklin", sans-serif;
+
+     /* Gradientes */
+     --gradiente1: linear-gradient(99deg, rgba(3, 12, 53, 0.8) 50%, rgba(255,255,255,0.8) 100%);
+    
+}
+/* Regla para afectar todos los elementos de la pagina Html */
+/* Eliminar los espacios y margenes predeterminados */
+* {
+    padding: 0;
+    margin: 0;
+
+     /* Evita que el padding y el borde afecten el tamaño de la caja */
+     box-sizing: bor

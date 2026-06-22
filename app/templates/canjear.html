@@ -1,0 +1,26 @@
+<!-- templates/canjear.html -->
+{% extends 'base.html' %}
+
+{% block titulo %}Canjear Puntos{% endblock %}
+
+{% block contenido %}
+<section class="canjear">
+    <h2>Canjear Puntos</h2>
+
+    <div class="info-puntos">
+        <p>Tienes <strong>{{ puntos }}</strong> puntos.</p>
+        <p>Opciones de canje:</p>
+    </div>
+
+    <form action="{{ url_for('usuarios.canjear') }}" method="post">
+        <label for="tipo_canje">Selecciona el tipo de canje:</label>
+        <select name="tipo_canje" id="tipo_canje" required>
+            <option value="descuento">Descuento (10 puntos = Dsct 5$)</option>
+        </select>
+
+        <p>¿Cuántos puntos deseas canjear?</p>
+        <input type="number" name="puntos_canjear" min="1" step="1" value="5" required>
+        <input type="submit" value="Canjear Puntos">
+    </form>
+</section>
+{% endblock %}

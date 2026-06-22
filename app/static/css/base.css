@@ -1,0 +1,279 @@
+/* app/static/css/base.css */
+
+/* =========================
+   1. Variables CSS
+========================= */
+:root {
+    /* Paleta de Colores */
+    --color-primario: #A8E6CF; /* Verde Pastel */
+    --color-secundario: #56B870; /* Verde Lima */
+    --color-acento: #39ce71; /* Verde Claro */
+    --color-fondo: #f0f0f0; /* Gris Muy Claro */
+    --color-fondo-secundario: #ffffff; /* Blanco */
+    --color-texto: #212121; /* Gris Oscuro */
+    --color-texto-secundario: #757575; /* Gris Medio */
+    --color-hover: #74bc77; /* Verde Oscuro para Hover Primario */
+    --color-hover-acento: #81C784; /* Verde Medio para Hover en Acentos */
+    --color-error: #dc3545; /* Rojo para mensajes de error */
+
+    /* Gradientes */
+    --gradient-primario: linear-gradient(45deg, #5dc261, #A8E6CF);
+    --gradient-secundario: linear-gradient(45deg, #A8E6CF, #56B870);
+    --gradient-acento: linear-gradient(45deg, #D4F8E8, #81C784);
+
+    /* Tipografía */
+    --fuente-principal: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --fuente-secundaria: 'Open Sans', Arial, sans-serif;
+
+    /* Espaciados */
+    --spacing-small: 10px;
+    --spacing-medium: 20px;
+    --spacing-large: 30px;
+
+    /* Bordes y Sombras */
+    --border-radius: 8px;
+    --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================
+   2. Reset y Estilos Generales
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* =========================
+   4. Header y Navegación
+========================= */
+header {
+    background: var(--gradient-primario);
+    color: white;
+    padding: 8px 15px;
+    position: relative;
+    z-index: 1000;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    transition: color 0.3s ease;
+}
+
+header a:hover {
+    color: var(--color-acento);
+}
+
+.logo img {
+    height: 70px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+/* Menú Hamburguesa para móviles */
+.menu {
+    list-style: none;
+    display: none;
+    flex-direction: column;
+    background-color: var(--color-secundario);
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    width: 200px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    z-index: 999;
+}
+
+.menu li a {
+    display: block;
+    padding: 10px 20px;
+    color: white;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.menu li a:hover,
+.menu li a.active {
+    background-color: var(--color-hover-acento);
+    color: #fff;
+}
+
+/* Icono de menú hamburguesa */
+.hamburger {
+    display: block;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.hamburger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+    margin: 4px 0;
+    transition: all 0.3s ease;
+}
+
+.hamburger:hover span {
+    background: var(--color-acento);
+}
+
+/* Mostrar menú al activar el checkbox */
+input#menu-toggle:checked + .hamburger + .menu {
+    display: flex;
+}
+
+/* Animaciones del icono de hamburguesa al activarse */
+input#menu-toggle:checked + .hamburger span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+input#menu-toggle:checked + .hamburger span:nth-child(2) {
+    opacity: 0;
+}
+
+input#menu-toggle:checked + .hamburger span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Estilos para pantallas grandes */
+@media (min-width: 1920px) {
+    .menu {
+        display: flex !important;
+        position: static;
+        flex-direction: row;
+        background-color: transparent;
+        align-items: center;
+        margin-left: auto;
+    }
+
+    .menu li {
+        margin: 0 15px;
+        list-style: none;
+    }
+
+    .menu li a {
+        padding: 8px 16px;
+        color: var(--color-texto);
+        font-weight: bold;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .menu li a:hover,
+    .menu li a.active {
+        background-color: var(--color-secundario);
+        color: #fff;
+        border-radius: var(--border-radius);
+    }
+
+    .hamburger {
+        display: none;
+    }
+}
+
+/* =========================
+   5. Footer
+========================= */
+footer {
+    color: white;
+    padding: 15px 20px;
+    background: var(--gradient-primario);
+    overflow: hidden;
+}
+
+.footer-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--spacing-medium) 0;
+}
+
+.footer-seccion {
+    margin-bottom: var(--spacing-medium);
+}
+
+.footer-seccion h4 {
+    margin-bottom: var(--spacing-small);
+    color: var(--color-texto);
+    text-align: center;
+}
+
+.redes-sociales a {
+    margin: 0 5px;
+    display: inline-block;
+}
+
+.redes-sociales img {
+    width: 30px;
+    height: 30px;
+    transition: transform 0.3s ease;
+}
+
+.redes-sociales a:hover img {
+    transform: scale(1.1);
+}
+
+footer p {
+    margin-top: var(--spacing-small);
+    font-size: 14px;
+    color: var(--color-texto);
+}
+
+/* =========================
+   6. Notificaciones
+========================= */
+/* Estilos para notificaciones emergentes */
+.notificacion {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    background-color: var(--color-acento);
+    color: #fff;
+    padding: 14px 18px; /* Reducido de 15px 20px a 14px 18px (aprox. 10% menor) */
+    border-radius: var(--border-radius);
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    z-index: 1000;
+    font-size: 14px; /* Opcional: Reducido de 16px a 14px */
+    max-width: 300px; /* Opcional: Ajusta el ancho máximo */
+    width: auto; /* Permite que la notificación se ajuste al contenido */
+    box-sizing: border-box; /* Asegura que el padding no cause desbordamiento */
+}
+
+.notificacion.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Adaptaciones para pantallas pequeñas */
+@media (max-width: 480px) {
+    .notificacion {
+        top: 20px; /* Ajuste opcional para pantallas pequeñas */
+        right: 20px; /* Ajuste opcional para pantallas pequeñas */
+        max-width: 90%; /* 10% menos del ancho total */
+        font-size: 13px; /* Opcional: Ajuste adicional en tamaño de fuente */
+        padding: 12px 16px; /* Opcional: Ajuste adicional en padding */
+    }
+}

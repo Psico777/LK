@@ -1,0 +1,465 @@
+/* app/static/css/index.css */
+
+/* =========================
+   1. Hero/Carrusel
+========================= */
+#hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--gradient-secundario);
+}
+
+/* Contenedor de Swiper */
+.swiper-container {
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+}
+
+/* Cada slide del carrusel */
+.swiper-slide {
+    width: 100% !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: white;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* Asegura que las diapositivas se estiren verticalmente */
+.swiper-wrapper {
+    display: flex;
+    align-items: stretch;
+}
+
+/* Paginación para Hero */
+.hero-swiper-pagination,
+.productos-swiper-pagination {
+    position: static;
+    text-align: center;
+}
+
+/* Contenido del Hero */
+.hero-content {
+    position: relative;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.85);
+    padding: var(--spacing-medium);
+    text-align: center;
+    z-index: 2;
+    box-shadow: var(--box-shadow);
+}
+
+/* Título del Hero con efecto de gradiente */
+.hero-content h1 {
+    font-size: 36px;
+    background: var(--gradient-acento);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Descripción del Hero */
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: var(--spacing-large);
+    color: var(--color-texto);
+}
+
+/* Botón de llamada a la acción */
+.btn-cta {
+    padding: 10px 20px;
+    background-color: var(--color-acento);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.btn-cta:hover {
+    background-color: var(--color-hover-acento);
+    transform: translateY(-3px);
+}
+
+/* Imágenes adicionales en el Hero */
+.side-images {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-small);
+    margin-top: var(--spacing-medium);
+    z-index: 2;
+}
+
+.side-images img {
+    width: 100px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.side-images img:hover {
+    transform: scale(1.1);
+}
+
+/* Adaptaciones para pantallas pequeñas */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 28px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .side-images img {
+        width: 80px;
+    }
+}
+
+/* =========================
+   2. Sección Productos Destacados
+========================= */
+#productos-destacados {
+    padding: var(--spacing-medium) 15px; /* Ajustado de 30px a 15px para mejor adaptación en móviles */
+    background-color: var(--color-fondo-secundario);
+    text-align: center;
+    overflow: hidden;
+}
+
+#productos-destacados h2 {
+    font-size: 2rem; /* 36px */
+    margin-bottom: var(--spacing-medium);
+    color: var(--color-secundario);
+}
+
+/* Carrusel de productos */
+.swiper-container.productos-swiper {
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+}
+
+.swiper-container.productos-swiper .swiper-wrapper {
+    display: flex;
+    align-items: stretch;
+}
+
+/* Cada slide del carrusel de productos */
+.swiper-container.productos-swiper .swiper-slide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 350px; /* Aumentado de 300px a 350px */
+    box-sizing: border-box;
+    margin: 0 15px; /* Aumentado de 10px a 15px */
+}
+
+/* Paginación para carrusel de productos */
+.productos-swiper-pagination {
+    text-align: center;
+    margin-top: 20px; /* Añadido espacio superior */
+}
+
+/* Tarjeta de producto */
+.producto {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: var(--spacing-small);
+    text-align: center;
+    width: 80%; /* Cambiar de max-width: 80% a width: 100% */
+    box-sizing: border-box;
+}
+
+.producto img {
+    width: 100%; /* Asegura que la imagen ocupe todo el ancho del contenedor */
+    height: 200px; /* Establece una altura fija para todas las imágenes */
+    object-fit: cover; /* Mantiene la proporción de la imagen y recorta si es necesario */
+    border-radius: 5px;
+    margin-bottom: var(--spacing-small);
+    box-shadow: var(--box-shadow);
+    /* Remover max-width: 80%; ya que no es necesario */
+}
+
+.producto h3 {
+    font-size: 1.25rem; /* 20px */
+    margin-bottom: var(--spacing-small);
+    color: var(--color-texto);
+}
+
+.producto p {
+    font-size: 1rem; /* 16px */
+    margin-bottom: var(--spacing-small);
+    color: var(--color-texto-secundario);
+}
+
+/* Botón para agregar al carrito */
+.btn-agregar-carrito {
+    padding: 8px 16px;
+    background-color: var(--color-acento);
+    color: #fff;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    font-weight: bold;
+    font-size: 0.875rem; /* 14px */
+}
+
+.btn-agregar-carrito:hover {
+    background-color: var(--color-hover-acento);
+    transform: scale(1.05);
+}
+
+/* Adaptaciones para pantallas pequeñas en Productos Destacados */
+@media (max-width: 768px) {
+    #productos-destacados {
+        padding: var(--spacing-medium) 10px; /* Ajuste adicional para móviles */
+    }
+
+    .swiper-container.productos-swiper .swiper-slide {
+        max-width: 100%; /* Permitir que los slides ocupen todo el ancho en móviles */
+        margin: 0 5px; /* Reducir márgenes en móviles */
+    }
+
+    .productos-swiper-pagination {
+        margin-top: 10px; /* Reducir margen superior en móviles */
+    }
+}
+
+/* =========================
+   3. Sección Actividades
+========================= */
+#actividades-navidad,
+#actividades-comunitarias {
+    padding: var(--spacing-medium) 7.5px; /* Reducido de 10px a 7.5px para menor espacio lateral */
+    background-color: var(--color-fondo-secundario);
+    text-align: center;
+}
+
+#actividades-navidad h2,
+#actividades-comunitarias h2 {
+    font-size: 2rem; /* 36px */
+    margin-bottom: var(--spacing-medium);
+    color: var(--color-secundario);
+}
+
+/* Contenedor de actividades */
+.actividades-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7.5px; /* Reducido de var(--spacing-small) a 7.5px para menor espacio entre elementos */
+}
+
+/* Tarjeta individual de actividad */
+.actividad {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    width: 280px; /* Reducido para mejor ajuste */
+    padding: var(--spacing-small); /* Reducido para menos espacio interno */
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.actividad:hover {
+    transform: translateY(-5px);
+}
+
+.actividad img {
+    width: 100%;
+    height: 150px; /* Reducido para mejor proporción */
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: var(--spacing-small);
+    box-shadow: var(--box-shadow);
+}
+
+.actividad h3 {
+    font-size: 1.375rem; /* 22px */
+    margin-bottom: var(--spacing-small);
+    color: var(--color-texto);
+}
+
+.actividad p {
+    font-size: 1rem; /* 16px */
+    margin-bottom: var(--spacing-small);
+    color: var(--color-texto-secundario);
+}
+
+/* Botón en la tarjeta de actividad */
+.btn-actividad {
+    padding: 8px 16px; /* Ajustado */
+    background-color: var(--color-acento);
+    color: #fff;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    font-weight: bold;
+    font-size: 0.875rem; /* 14px */
+}
+
+.btn-actividad:hover {
+    background-color: var(--color-hover-acento);
+    transform: scale(1.05);
+}
+
+/* =========================
+   4. Sección Suscripción al Boletín
+========================= */
+#newsletter {
+    padding: var(--spacing-medium);
+    background-color: var(--color-fondo-secundario);
+    text-align: center;
+}
+
+#newsletter h2 {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-small);
+    color: var(--color-secundario);
+}
+
+#newsletter p {
+    font-size: 1.125rem;
+    margin-bottom: var(--spacing-medium);
+    color: var(--color-texto-secundario);
+}
+
+/* Formulario de newsletter */
+#newsletter-form {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-small);
+    flex-wrap: wrap;
+}
+
+#newsletter-form input[type="email"] {
+    padding: 8px;
+    width: 250px;
+    max-width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+#newsletter-form input[type="email"]:focus {
+    border-color: var(--color-secundario);
+    outline: none;
+}
+
+/* Botón para suscribirse con animación */
+.btn-suscribirse {
+    padding: 10px 20px;
+    background-color: var(--color-acento);
+    color: #fff;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-suscribirse:hover {
+    background-color: var(--color-hover-acento);
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Adaptaciones para pantallas pequeñas */
+@media (max-width: 768px) {
+    #newsletter h2 {
+        font-size: 1.75rem;
+    }
+
+    #newsletter p {
+        font-size: 1rem;
+    }
+
+    #newsletter-form {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #newsletter-form input[type="email"],
+    .btn-suscribirse {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+/* =========================
+   5. Estilos para Notificaciones
+========================= */
+#notificacion-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.notificacion {
+    min-width: 250px;
+    padding: 15px 20px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s forwards;
+}
+
+.notificacion.success {
+    background-color: #4caf50; /* Verde */
+}
+
+.notificacion.error {
+    background-color: #f44336; /* Rojo */
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOutDown {
+    to {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+.notificacion.hide {
+    animation: fadeOutDown 0.5s forwards;
+}
+
+/* =========================
+   6. Botones Reutilizables
+========================= */
+/* Estilos comunes para botones en todo el sitio */
+.btn-cta,
+.btn-agregar-carrito,
+.btn-agregar-carrito-fisico,
+.btn-agregar-carrito-digital,
+.btn-actividad,
+.btn-suscribirse {
+    display: inline-block;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+

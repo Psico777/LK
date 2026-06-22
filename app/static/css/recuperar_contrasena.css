@@ -1,0 +1,229 @@
+/* app/static/css/recuperar_contrasena.css */
+
+/* =========================
+   Estilos Generales para el Formulario de Recuperar Contraseña
+========================= */
+
+/* Asegura que el body y html no tengan altura forzada */
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+/* Contenedor Principal del Formulario de Recuperar Contraseña */
+.formulario-recuperar {
+    max-width: 400px; /* Ancho máximo adecuado */
+    width: 100%; /* Ocupa todo el ancho disponible hasta el max-width */
+    height: 120vh; /* Ajusta la altura al 60% de la ventana */
+    margin: 60px auto; /* Márgenes superior e inferior para evitar superposición */
+    padding: var(--spacing-medium); /* Padding interno */
+    background-color: var(--color-fondo-secundario);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    font-family: var(--fuente-principal);
+    box-sizing: border-box;
+
+    /* Flexbox para centrar el contenido interno */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra verticalmente el contenido interno */
+    align-items: center; /* Centra horizontalmente el contenido interno */
+}
+
+/* Título del formulario */
+.formulario-recuperar h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-medium);
+    color: var(--color-texto);
+    font-size: 1.75em;
+    font-family: var(--fuente-secundaria);
+}
+
+/* Estilos para mensajes flash */
+.flash-messages {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: var(--spacing-medium);
+    width: 100%; /* Asegura que las notificaciones ocupen todo el ancho del formulario */
+}
+
+.flash-messages li {
+    padding: var(--spacing-small);
+    border-radius: var(--border-radius);
+    margin-bottom: var(--spacing-small);
+    font-family: var(--fuente-secundaria);
+    width: 100%; /* Asegura que las notificaciones ocupen todo el ancho del formulario */
+    box-sizing: border-box;
+}
+
+/* Estilos para mensajes flash con categorías */
+.flash-messages li.success {
+    background-color: #d4edda; /* Puedes definir una variable si prefieres */
+    color: var(--color-texto);
+}
+
+.flash-messages li.danger {
+    background-color: #f8d7da; /* Puedes definir una variable si prefieres */
+    color: var(--color-texto);
+}
+
+/* Campos del formulario */
+.campo-formulario {
+    width: 100%; /* Ocupa todo el ancho del contenedor */
+    margin-bottom: var(--spacing-medium); /* Espacio entre campos */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Etiquetas */
+.campo-formulario label {
+    margin-bottom: var(--spacing-small);
+    font-weight: bold;
+    color: var(--color-texto-secundario);
+    font-family: var(--fuente-secundaria);
+}
+
+/* Campos de Entrada */
+.campo-formulario input {
+    width: 100%; /* Ocupa todo el ancho del campo */
+    padding: var(--spacing-small);
+    border: 1px solid #cccccc; /* Considera usar una variable para este color */
+    border-radius: var(--border-radius);
+    font-size: 1em;
+    font-family: var(--fuente-principal);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+}
+
+.campo-formulario input:focus {
+    border-color: var(--color-secundario);
+    box-shadow: 0 0 5px var(--color-secundario);
+    outline: none;
+}
+
+/* Botón de envío */
+.btn-submit {
+    width: 100%; /* Ocupa todo el ancho del formulario */
+    padding: var(--spacing-small);
+    background-color: var(--color-secundario);
+    border: none;
+    border-radius: var(--border-radius);
+    color: var(--color-fondo-secundario);
+    font-size: 1em;
+    cursor: pointer;
+    font-family: var(--fuente-principal);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: var(--color-hover);
+    transform: translateY(-2px);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+/* Enlaces adicionales */
+.olvido-contrasena a {
+    text-decoration: none;
+    color: var(--color-secundario);
+    font-family: var(--fuente-secundaria);
+    transition: color 0.3s ease;
+}
+
+.olvido-contrasena a:hover {
+    color: var(--color-hover-acento);
+}
+
+/* Centrar el enlace en el div .centrado */
+.centrado {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--spacing-medium);
+}
+
+/* Estilos Responsivos */
+
+/* Para dispositivos con ancho máximo de 600px (móviles) */
+@media (max-width: 600px) {
+    .formulario-recuperar {
+        padding: var(--spacing-small); /* Reduce el padding en pantallas pequeñas */
+        height: auto; /* Permite que la altura se ajuste al contenido */
+        margin: 40px auto; /* Ajusta márgenes para pantallas pequeñas */
+    }
+
+    .formulario-recuperar h2 {
+        font-size: 1.5em; /* Ajusta el tamaño de fuente */
+    }
+
+    .campo-formulario input {
+        font-size: 0.9em;
+        padding: calc(var(--spacing-small) - 2px);
+    }
+
+    .btn-submit {
+        font-size: 0.9em;
+        padding: calc(var(--spacing-small) - 2px);
+    }
+
+    .olvido-contrasena a {
+        font-size: 0.9em;
+    }
+}
+
+/* Para dispositivos con ancho entre 601px y 1024px (tablets) */
+@media (min-width: 601px) and (max-width: 1920px) {
+    .formulario-recuperar {
+        max-width: 450px;
+        margin: var(--spacing-medium) auto;
+        padding: calc(var(--spacing-medium) + 5px);
+        height: 60vh; /* Mantiene la altura ajustada al 60% */
+    }
+
+    .formulario-recuperar h2 {
+        font-size: 1.75em; /* Ajusta el tamaño de fuente */
+    }
+
+    .campo-formulario input {
+        font-size: 1em;
+        padding: var(--spacing-small);
+    }
+
+    .btn-submit {
+        font-size: 1em;
+        padding: var(--spacing-small);
+    }
+
+    .olvido-contrasena a {
+        font-size: 1em;
+    }
+}
+
+/* Para dispositivos con ancho superior a 1024px (computadoras de escritorio) */
+@media (min-width: 1920px) {
+    .formulario-recuperar {
+        max-width: 500px;
+        margin: var(--spacing-large) auto;
+        padding: calc(var(--spacing-large) + 10px);
+        height: 60vh; /* Mantiene la altura ajustada al 60% */
+    }
+
+    .formulario-recuperar h2 {
+        font-size: 2em; /* Ajusta el tamaño de fuente */
+    }
+
+    .campo-formulario input {
+        font-size: 1.1em;
+        padding: calc(var(--spacing-small) + 2px);
+    }
+
+    .btn-submit {
+        font-size: 1.1em;
+        padding: calc(var(--spacing-small) + 2px);
+    }
+
+    .olvido-contrasena a {
+        font-size: 1.1em;
+    }
+}

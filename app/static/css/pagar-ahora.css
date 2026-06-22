@@ -1,0 +1,114 @@
+/* 
+ * Archivo CSS para la página Pagar Ahora
+ * Autor: Tu Nombre
+ * Fecha: 23/10/24
+ */
+
+/* Estilos del Carrito */
+#carrito {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#carrito h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.carrito-contenedor {
+    overflow-x: auto;
+}
+
+.tabla-carrito {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.tabla-carrito th,
+.tabla-carrito td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+.tabla-carrito th {
+    background-color: #f8f8f8;
+}
+
+.producto-carrito {
+    display: flex;
+    align-items: center;
+}
+
+.carrito-img {
+    width: 60px;
+    height: 60px;
+    margin-right: 15px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.btn-cantidad-carrito,
+.btn-eliminar {
+    padding: 5px 10px;
+    margin: 0 3px;
+    cursor: pointer;
+    border: none;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+.btn-cantidad-carrito {
+    background-color: #2196F3;
+    color: white;
+}
+
+.btn-eliminar {
+    background-color: #f44336;
+    color: white;
+}
+
+.fila-total td {
+    font-weight: bold;
+    background-color: #f0f0f0;
+}
+
+#boton-pago {
+    text-align: center;
+}
+
+.btn-pagar {
+    padding: 15px 30px;
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-pagar:hover {
+    background-color: #219150;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .carrito-img {
+        width: 40px;
+        height: 40px;
+        margin-right: 10px;
+    }
+
+    .btn-cantidad-carrito,
+    .btn-eliminar {
+        padding: 5px 8px;
+        font-size: 12px;
+    }
+
+    .btn-pagar {
+        width: 100%;
+        padding: 12px 0;
+    }
+}

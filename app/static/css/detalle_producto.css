@@ -1,0 +1,317 @@
+/* detalle_producto.css */
+
+/* =========================
+   1. Sección Detalle de Producto
+========================= */
+
+/* Contenedor principal */
+.detalle-producto {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-fondo-secundario);
+    padding: var(--spacing-medium);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin: var(--spacing-large) auto;
+    max-width: 1200px;
+    gap: var(--spacing-large);
+}
+
+/* Imagen del producto */
+.imagen-producto img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    object-fit: cover;
+    box-shadow: var(--box-shadow);
+}
+
+/* Información del producto */
+.informacion-producto {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small);
+}
+
+/* Título del producto */
+.informacion-producto h2 {
+    font-size: 2rem;
+    color: var(--color-texto);
+}
+
+/* Descripción del producto */
+.informacion-producto p {
+    font-size: 1rem;
+    color: var(--color-texto-secundario);
+}
+
+/* Precio del producto */
+.precio {
+    font-size: 1.5rem;
+    color: var(--color-secundario);
+    font-weight: bold;
+}
+
+/* Stock del producto */
+.stock {
+    font-size: 1rem;
+    color: var(--color-texto-secundario);
+}
+
+/* Selector de Cantidad */
+.selector-cantidad {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: var(--spacing-small);
+}
+
+/* Controles de cantidad */
+.cantidad-controles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Botones de cantidad */
+.btn-cantidad {
+    width: 35px;
+    height: 35px;
+    background-color: var(--color-secundario);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-cantidad:hover {
+    background-color: var(--color-hover);
+}
+
+.btn-cantidad:focus {
+    outline: 2px solid var(--color-acento);
+}
+
+/* Campo de cantidad */
+#cantidad {
+    width: 60px;
+    text-align: center;
+    font-size: 1rem;
+    border: 1px solid var(--color-texto-secundario);
+    border-radius: var(--border-radius);
+    padding: 5px;
+    background-color: #f9f9f9;
+    cursor: not-allowed;
+}
+
+/* Botón Agregar al Carrito */
+.btn-agregar-carrito {
+    background-color: var(--color-secundario);
+    color: white;
+    border: none;
+    padding: var(--spacing-small) var(--spacing-medium);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+    margin-top: var(--spacing-small);
+}
+
+.btn-agregar-carrito:hover {
+    background-color: var(--color-hover);
+}
+
+.btn-agregar-carrito:focus {
+    outline: 2px solid var(--color-acento);
+}
+
+/* Botón Añadir a la Wishlist */
+.button-wishlist {
+    background-color: transparent;
+    color: var(--color-secundario);
+    border: 2px solid var(--color-secundario);
+    padding: var(--spacing-small) var(--spacing-medium);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    margin-top: var(--spacing-small);
+}
+
+.button-wishlist:hover {
+    background-color: var(--color-secundario);
+    color: white;
+}
+
+.button-wishlist:focus {
+    outline: 2px solid var(--color-acento);
+}
+
+/* =========================
+   2. Sección Reseñas
+========================= */
+
+.reseñas {
+    background-color: var(--color-fondo-secundario);
+    padding: var(--spacing-medium);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    max-width: 1200px;
+    margin: var(--spacing-large) auto;
+}
+
+.reseñas h3 {
+    font-size: 1.8rem;
+    color: var(--color-texto);
+    margin-bottom: var(--spacing-medium);
+}
+
+/* Reseña individual */
+.reseña {
+    background-color: #fff;
+    padding: var(--spacing-small);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-bottom: var(--spacing-small);
+}
+
+.reseña p {
+    font-size: 1rem;
+    color: var(--color-texto-secundario);
+    margin-bottom: 5px;
+}
+
+.reseña .fecha {
+    font-size: 0.9rem;
+    color: var(--color-texto-secundario);
+    text-align: right;
+}
+
+/* Mensaje cuando no hay reseñas */
+.reseñas p {
+    font-size: 1rem;
+    color: var(--color-texto-secundario);
+}
+
+/* =========================
+   3. Sección Añadir Reseña
+========================= */
+
+.añadir-reseña {
+    background-color: var(--color-fondo-secundario);
+    padding: var(--spacing-medium);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    max-width: 1200px;
+    margin: var(--spacing-large) auto;
+}
+
+.añadir-reseña h3 {
+    font-size: 1.8rem;
+    color: var(--color-texto);
+    margin-bottom: var(--spacing-medium);
+}
+
+/* Formulario de reseña */
+.añadir-reseña form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small);
+}
+
+/* Grupos de formulario */
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Etiquetas de formulario */
+.form-group label {
+    font-size: 1rem;
+    color: var(--color-texto);
+    margin-bottom: 5px;
+}
+
+/* Campos de formulario */
+.form-group .form-control {
+    padding: 10px;
+    border: 1px solid var(--color-texto-secundario);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    resize: vertical;
+}
+
+/* Errores de formulario */
+.form-group .error {
+    color: red;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+/* Botón Enviar Reseña */
+.btn-enviar-reseña {
+    background-color: var(--color-secundario);
+    color: white;
+    border: none;
+    padding: var(--spacing-small) var(--spacing-medium);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+    align-self: flex-start;
+}
+
+.btn-enviar-reseña:hover {
+    background-color: var(--color-hover);
+}
+
+.btn-enviar-reseña:focus {
+    outline: 2px solid var(--color-acento);
+}
+
+/* Mensaje para usuarios no autenticados */
+.añadir-reseña p {
+    font-size: 1rem;
+    color: var(--color-texto-secundario);
+}
+
+/* =========================
+   4. Responsividad
+========================= */
+
+/* Disposición lateral en pantallas medianas y grandes para detalle de producto */
+@media (min-width: 768px) {
+    .detalle-producto {
+        flex-direction: row;
+    }
+
+    .imagen-producto,
+    .informacion-producto {
+        flex: 1;
+    }
+
+    .imagen-producto img {
+        max-height: 500px;
+        object-fit: cover;
+    }
+}
+
+/* Ajustes adicionales para pantallas muy grandes */
+@media (min-width: 1600px) {
+    .detalle-producto,
+    .reseñas,
+    .añadir-reseña {
+        padding: var(--spacing-large);
+    }
+
+    .informacion-producto h2 {
+        font-size: 2.5rem;
+    }
+
+    .reseñas h3,
+    .añadir-reseña h3 {
+        font-size: 2rem;
+    }
+}

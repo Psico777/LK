@@ -1,0 +1,27 @@
+{
+    "Lima": {
+        "Provincia de Lima": ["Lima", "Callao"],
+        "Huarochirí": ["Matucana", "Carampoma"],
+        "Cajatambo": ["Cajatambo", "Gorgor"]
+    },
+    "Cusco": {
+        "Provincia del Cusco": ["Cusco", "San Sebastián"],
+        "Urubamba": ["Urubamba", "Yucay"],
+        "La Convención": ["Santa Teresa", "Echarate"]
+    },
+    "Arequipa": {
+        "Arequipa": ["Arequipa", "Cayma"],
+        "Camaná": ["Camaná", "Mariscal Nieto"],
+        "Islay": ["Mollendo", "Chiguata"]
+    },
+    "Piura": {
+        "Piura": ["Piura", "Catacaos"],
+        "Sullana": ["Sullana", "Talara"],
+        "Ayabaca": ["Ayabaca", "La Unión"]
+    },
+    "Loreto": {
+        "Maynas": ["Iquitos", "Nauta"],
+        "Alto Amazonas": ["Tambopata", "Pebas"],
+        "Mariscal Ramón Castilla": ["Saramiriza", "Requena"]
+    }
+}

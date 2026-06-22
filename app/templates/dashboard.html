@@ -1,0 +1,192 @@
+<!-- app/templates/dashboard.html -->
+
+{% extends 'base.html' %}
+
+{% block titulo %}Mi Cuenta{% endblock %}
+
+{% block contenido %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<section class="dashboard container mt-4">
+    <!-- Sección de Perfil -->
+    <div class="profile card mb-4">
+        <div class="row no-gutters">
+            <!-- Imagen de Perfil -->
+            <div class="col-md-4 text-center p-3">
+                {% if current_user.profile_picture %}
+                    <img src="{{ url_for('static', filename='uploads/profile_pics/' + current_user.profile_picture) }}" class="profile-img rounded-circle" alt="Foto de {{ current_user.nombre }}">
+                {% else %}
+                    <img src="{{ url_for('static', filename='img/default_profile.png') }}" class="profile-img rounded-circle" alt="Foto de Perfil">
+                {% endif %}
+            </div>
+            <!-- Información de Perfil -->
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h3 class="card-title">{{ current_user.nombre }} {{ current_user.apellidos }}</h3>
+                    <p class="card-text">{{ current_user.descripcion|default("Añade una descripción sobre ti.") }}</p>
+                    <p class="card-text">
+                        <small class="text-muted">
+                            Miembro desde
+                            {% if current_user.fecha_registro %}
+                                {{ current_user.fecha_registro.strftime('%B %Y') }}
+                            {% else %}
+                                Fecha desconocida
+                            {% endif %}
+                        </small>
+                    </p>
+                    <!-- Si existe la ruta 'usuarios.editar_perfil', descomentar el siguiente enlace -->
+                    {# <a href="{{ url_for('usuarios.editar_perfil') }}" class="btn btn-primary">Editar Perfil</a> #}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Información de Puntos y Historial -->
+    <div class="row">
+        <!-- Puntos del Usuario -->
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h4>Tus Puntos</h4>
+                </div>
+                <div class="card-body">
+                    <p>Tienes <strong>{{ current_user.puntos }}</strong> puntos.</p>
+                    <a href="{{ url_for('usuarios.canjear') }}" class="btn btn-success">Canjear Puntos</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historial de Canjes -->
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white">
+                    <h4>Historial de Puntos</h4>
+                </div>
+                <div class="card-body">
+                    {% if canjes_historial and canjes_historial|length > 0 %}
+                        <ul class="list-group">
+                            {% for canje in canjes_historial %}
+                                <li class="list-group-item">
+                                    {{ canje.tipo|capitalize }} {{ canje.cantidad }} puntos el 
+                                    {% if canje.fecha %}
+                                        {{ canje.fecha.strftime('%d/%m/%Y') }}
+                                    {% else %}
+                                        (Sin fecha)
+                                    {% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p>No tienes historial de canjes.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección de Actividad Reciente en el Chat y Compras (Opcional) -->
+    <div class="row">
+        <!-- Actividad en el Chat -->
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-secondary text-white">
+                    <h4>Actividad Reciente en Chat</h4>
+                </div>
+                <div class="card-body">
+                    {% if actividades_chat and actividades_chat|length > 0 %}
+                        <ul class="list-group">
+                            {% for actividad in actividades_chat %}
+                                <li class="list-group-item">
+                                    Enviado a <strong>{{ actividad.destinatario }}</strong> el 
+                                    {% if actividad.fecha %}
+                                        {{ actividad.fecha.strftime('%d/%m/%Y') }}
+                                    {% else %}
+                                        (Sin fecha)
+                                    {% endif %}
+                                    <p>{{ actividad.mensaje }}</p>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p>No tienes actividad reciente en el chat.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Historial de Compras -->
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-warning text-white">
+                    <h4>Historial de Compras</h4>
+                </div>
+                <div class="card-body">
+                    {% if historial_compras and historial_compras|length > 0 %}
+                        <ul class="list-group">
+                            {% for compra in historial_compras %}
+                                <li class="list-group-item">
+                                    {% if compra.producto and compra.producto.nombre %}
+                                        {{ compra.producto.nombre }}
+                                    {% else %}
+                                        Producto desconocido
+                                    {% endif %}
+                                     - {{ compra.cantidad }} x 
+                                    {% if compra.fecha %}
+                                        {{ compra.fecha.strftime('%d/%m/%Y') }}
+                                    {% else %}
+                                        (Sin fecha)
+                                    {% endif %}
+                                    <p>
+                                        {% if compra.producto and compra.producto.descripcion %}
+                                            {{ compra.producto.descripcion }}
+                                        {% else %}
+                                            Sin descripción
+                                        {% endif %}
+                                    </p>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p>No tienes historial de compras.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Estilos adicionales para el dashboard */
+    .profile-img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border: 5px solid #fff;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .dashboard .card-header h4 {
+        margin: 0;
+    }
+
+    .list-group-item p {
+        margin: 0.5rem 0 0 0;
+    }
+
+    /* Estilos Responsivos */
+    @media (max-width: 767.98px) {
+        .profile-img {
+            width: 120px;
+            height: 120px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+{% endblock %}

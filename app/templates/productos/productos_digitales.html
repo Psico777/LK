@@ -1,0 +1,48 @@
+<!-- app/templates/productos_digitales.html -->
+
+{% extends 'base.html' %}
+
+{% block titulo %}Productos Digitales{% endblock %}
+
+{% block contenido %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/products.css') }}">
+<!-- Productos Digitales -->
+<section>
+    <h2 style="text-align: center;">Productos Digitales</h2>
+    {% include 'search_bar.html' %}
+    
+    <div class="productos">
+        {% for producto in productos %}
+        <div class="producto">
+            <article>
+                <img src="{{ url_for('static', filename='img/productos/' ~ producto.imagen) }}" alt="{{ producto.nombre }}" class="producto-imagen">
+                
+                <h3 class="producto-nombre">
+                    <a href="{{ url_for('productos.detalle_producto', slug=producto.slug) }}">{{ producto.nombre }}</a>
+                </h3>
+                
+                <p class="producto-descripcion">{{ producto.descripcion }}</p>
+                
+                <p class="producto-precio">Precio: S/.{{ '%.2f'|format(producto.precio) }}</p>
+                
+                <!-- Botón Agregar al Carrito con atributos data- completos -->
+                <button 
+                    aria-label="Agregar {{ producto.nombre }} al carrito" 
+                    class="btn-agregar-carrito" 
+                    data-nombre="{{ producto.nombre }}" 
+                    data-precio="{{ '%.2f'|format(producto.precio) }}" 
+                    data-stock="{{ producto.stock }}"
+                    data-id="{{ producto.id }}"
+                    data-vendedor_id="{{ producto.vendedor_id }}"
+                    data-imagen="{{ producto.imagen }}">
+                    Agregar al Carrito
+                </button>
+            </article>
+        </div>
+        {% else %}
+        <p style="text-align: center;">No hay productos digitales disponibles en este momento.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

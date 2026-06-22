@@ -1,0 +1,110 @@
+<!-- app/templates/editar_producto.html -->
+{% extends "base.html" %}
+{% block titulo %}Editar Producto{% endblock %}
+{% block contenido %}
+<!-- Enlace al CSS específico de gestionar productos -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_productos.css') }}">
+
+<section class="admin-productos">
+    <h2>Editar Producto</h2>
+    
+    <!-- Formulario para Editar Producto -->
+    <form method="POST" enctype="multipart/form-data" action="{{ url_for('admin.editar_producto', producto_id=producto.id) }}">
+        {{ form.hidden_tag() }}
+        
+        <h3>Detalles del Producto</h3>
+        
+        <div class="form-group">
+            {{ form.nombre.label }}
+            {{ form.nombre(class="form-control") }}
+            {% for error in form.nombre.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.descripcion.label }}
+            {{ form.descripcion(class="form-control") }}
+            {% for error in form.descripcion.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.precio.label }}
+            {{ form.precio(class="form-control") }}
+            {% for error in form.precio.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.categoria.label }}
+            {{ form.categoria(class="form-control", id="categoria") }}
+            {% for error in form.categoria.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.subcategoria.label }}
+            {{ form.subcategoria(class="form-control", id="subcategoria") }}
+            {% for error in form.subcategoria.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.stock.label }}
+            {{ form.stock(class="form-control") }}
+            {% for error in form.stock.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.imagen.label }}
+            {{ form.imagen(class="form-control") }}
+            {% if producto.imagen != 'default.png' %}
+                <img src="{{ url_for('static', filename='img/productos/' ~ producto.imagen) }}" alt="{{ producto.nombre }}" class="img-producto">
+            {% endif %}
+            {% for error in form.imagen.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.submit(class="btn-submit") }}
+        </div>
+    </form>
+</section>
+
+<!-- JavaScript para Actualizar Subcategorías Dinámicamente -->
+<script>
+    // Asegurarse de que 'subcategorias' esté definido; si no, usar un objeto vacío
+    const subcategorias = {{ subcategorias | tojson | default({}) }};
+    const categoriaSelect = document.getElementById('categoria');
+    const subcategoriaSelect = document.getElementById('subcategoria');
+
+    categoriaSelect.addEventListener('change', function() {
+        const selectedCategoria = this.value;
+        const options = subcategorias[selectedCategoria] || [];
+
+        // Limpiar las opciones actuales
+        subcategoriaSelect.innerHTML = '';
+
+        // Agregar las nuevas opciones
+        options.forEach(function(sub) {
+            const option = document.createElement('option');
+            option.value = sub.toLowerCase().replace(' ', '_');
+            option.text = sub;
+            subcategoriaSelect.add(option);
+        });
+    });
+
+    // Disparar el evento al cargar la página para establecer las subcategorías iniciales
+    window.addEventListener('load', function() {
+        categoriaSelect.dispatchEvent(new Event('change'));
+    });
+</script>
+{% endblock %}

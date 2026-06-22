@@ -1,0 +1,71 @@
+<!-- app/templates/chat.html -->
+
+{% extends "base.html" %}
+
+{% block title %}Chat{% endblock %}
+
+{% block contenido %}
+<div class="container mt-4">
+    <!-- Sección de Bienvenida -->
+    <div class="jumbotron">
+        <h1 class="display-4">Bienvenido al Chat</h1>
+        <p class="lead">Usuario: <strong>{{ current_user.nombre }} {{ current_user.apellidos }}</strong></p>
+    </div>
+
+    <div class="row">
+        <!-- Sección de Salas Públicas -->
+        <div class="col-md-6">
+            <h3>Con quién deseas hacer un chat:</h3>
+            <ul class="list-group">
+                {% for room in public_rooms %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ room.name }}
+                    <span class="badge badge-primary badge-pill">Creada por {{ room.owner.nombre }}</span>
+                    <a href="{{ url_for('chat.room', room_name=room.name) }}" class="btn btn-sm btn-success">Unirse</a>
+                </li>
+                {% else %}
+                <li class="list-group-item">No hay salas disponibles.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Sección de Chat Privado -->
+        <div class="col-md-6">
+            <h3>Chat Privado</h3>
+
+            <!-- Subsección de Recientes -->
+            <div class="mb-4">
+                <h5>Recientemente:</h5>
+                <ul class="list-group">
+                    {% for contact in recent_contacts %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ contact.user.nombre }} {{ contact.user.apellidos }}
+                        <a href="{{ url_for('chat.private_chat', conversation_id=contact.conversation_id) }}" class="btn btn-sm btn-primary">Chat</a>
+                    </li>
+                    {% else %}
+                    <li class="list-group-item">No tienes contactos recientes.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Subsección de Buscador de Usuarios con Autocompletado -->
+            <div>
+                <h5>Buscar usuario para iniciar chat:</h5>
+                <form method="GET" action="{{ url_for('chat.private_chat_route') }}">
+                    <div class="input-group mb-3">
+                        <input type="text" id="user-search" class="form-control" name="user_name" placeholder="Ingrese el nombre del usuario" aria-label="Buscar usuario" aria-describedby="button-search" required autocomplete="off">
+                        <div class="input-group-append">
+                            <button class="btn btn-outline-secondary" type="submit" id="button-search">Buscar</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Incluir el archivo de autocompletado específico para chat -->
+<script src="{{ url_for('static', filename='js/chat_search_autocomplete.js') }}"></script>
+{% endblock %}

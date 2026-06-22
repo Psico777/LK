@@ -1,0 +1,215 @@
+/* app/static/css/admin_productos.css */
+
+/* Centrar la sección de gestión de productos */
+.admin-productos {
+    width: 90%;
+    max-width: 800px; /* Ajusta según prefieras */
+    padding: var(--spacing-large);
+    background-color: var(--color-fondo-secundario);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    box-sizing: border-box;
+    margin: var(--spacing-medium) auto; /* Centrado horizontal */
+}
+
+/* Títulos */
+.admin-productos h2, .admin-productos h3 {
+    text-align: center;
+    margin-bottom: var(--spacing-medium);
+    color: var(--color-texto);
+    font-family: var(--fuente-secundaria);
+}
+
+.admin-productos h2 {
+    font-size: 2em;
+}
+
+.admin-productos h3 {
+    font-size: 1.75em;
+}
+
+/* Formulario de Añadir Producto */
+.admin-productos form {
+    margin-bottom: var(--spacing-large);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--spacing-medium);
+}
+
+.form-group label {
+    margin-bottom: var(--spacing-small);
+    font-weight: bold;
+    color: var(--color-texto-secundario);
+    font-family: var(--fuente-secundaria);
+}
+
+.form-group input, .form-group select {
+    padding: var(--spacing-small);
+    border: 1px solid #cccccc; /* Considera usar una variable para este color */
+    border-radius: var(--border-radius);
+    font-size: 1em;
+    font-family: var(--fuente-principal);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: var(--color-secundario);
+    box-shadow: 0 0 5px var(--color-secundario);
+    outline: none;
+}
+
+/* Botones */
+.btn-submit, .btn-editar, .btn-eliminar {
+    padding: var(--spacing-small);
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-family: var(--fuente-principal);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-submit {
+    background-color: var(--color-secundario);
+    color: var(--color-fondo-secundario);
+    width: 100%;
+    font-size: 1em;
+}
+
+.btn-submit:hover {
+    background-color: var(--color-hover);
+    transform: translateY(-2px);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+.btn-editar {
+    background-color: #4CAF50; /* Verde */
+    color: white;
+    margin-right: var(--spacing-small);
+}
+
+.btn-editar:hover {
+    background-color: #45a049;
+}
+
+.btn-eliminar {
+    background-color: #f44336; /* Rojo */
+    color: white;
+}
+
+.btn-eliminar:hover {
+    background-color: #da190b;
+}
+
+/* Tabla de Productos */
+.tabla-productos {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px; /* Asegura un ancho mínimo para que el scroll aparezca si es necesario */
+}
+
+.tabla-productos th, .tabla-productos td {
+    border: 1px solid #dddddd;
+    text-align: center;
+    padding: var(--spacing-small);
+}
+
+.tabla-productos th {
+    background-color: var(--color-secundario);
+    color: var(--color-fondo-secundario);
+}
+
+.img-producto {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+}
+
+/* Contenedor Scrollable para la Tabla */
+.table-responsive {
+    overflow-x: auto;
+}
+
+/* Estilos Responsivos */
+
+/* Para dispositivos con ancho máximo de 600px (móviles) */
+@media (max-width: 600px) {
+    .admin-productos {
+        padding: var(--spacing-medium);
+        margin: var(--spacing-small) auto;
+    }
+
+    .admin-productos h2, .admin-productos h3 {
+        font-size: 1.5em;
+    }
+
+    .form-group input, .form-group select {
+        font-size: 0.9em;
+        padding: calc(var(--spacing-small) - 2px);
+    }
+
+    .btn-submit, .btn-editar, .btn-eliminar {
+        font-size: 0.9em;
+        padding: calc(var(--spacing-small) - 2px);
+    }
+
+    .tabla-productos th, .tabla-productos td {
+        padding: 8px;
+    }
+}
+
+/* Para dispositivos con ancho entre 601px y 1024px (tablets) */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .admin-productos {
+        padding: calc(var(--spacing-large) + 10px);
+    }
+
+    .admin-productos h2, .admin-productos h3 {
+        font-size: 1.75em;
+    }
+
+    .form-group input, .form-group select {
+        font-size: 1em;
+        padding: var(--spacing-small);
+    }
+
+    .btn-submit, .btn-editar, .btn-eliminar {
+        font-size: 1em;
+        padding: var(--spacing-small);
+    }
+
+    .tabla-productos th, .tabla-productos td {
+        padding: var(--spacing-small);
+    }
+}
+
+/* Para dispositivos con ancho superior a 1024px (computadoras de escritorio) */
+@media (min-width: 1025px) {
+    .admin-productos {
+        padding: calc(var(--spacing-large) + 20px);
+    }
+
+    .admin-productos h2, .admin-productos h3 {
+        font-size: 2em;
+    }
+
+    .form-group input, .form-group select {
+        font-size: 1.1em;
+        padding: calc(var(--spacing-small) + 2px);
+    }
+
+    .btn-submit, .btn-editar, .btn-eliminar {
+        font-size: 1.1em;
+        padding: calc(var(--spacing-small) + 2px);
+    }
+
+    .tabla-productos th, .tabla-productos td {
+        padding: calc(var(--spacing-small) + 2px);
+    }
+}

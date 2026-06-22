@@ -1,0 +1,221 @@
+/* app/static/css/registro.css */
+
+/* =========================
+   Estilos Específicos para el Formulario de Registro
+========================= */
+
+/* Contenedor Principal del Formulario de Registro */
+.formulario-registro {
+    max-width: 500px; /* Ajusta según necesidad */
+    width: 90%; /* Ancho relativo que no excede el contenedor padre */
+    padding: var(--spacing-large); /* Padding válido */
+    background-color: var(--color-fondo-secundario);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin: var(--spacing-medium) auto; /* Centrado horizontal y márgenes superior e inferior */
+    /* Eliminamos altura fija para permitir que el contenido fluya naturalmente */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Efecto de Elevación al Hover */
+.formulario-registro:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Título del Formulario */
+.formulario-registro h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-medium);
+    color: var(--color-texto);
+    font-size: 2em;
+    font-family: var(--fuente-secundaria);
+}
+
+/* Estilos para mensajes flash */
+.flash-messages {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: var(--spacing-medium);
+    width: 100%; /* Ocupa todo el ancho del formulario */
+}
+
+.flash-messages li {
+    padding: var(--spacing-small);
+    border-radius: var(--border-radius);
+    margin-bottom: var(--spacing-small);
+    font-family: var(--fuente-secundaria);
+    width: 100%; /* Ocupa todo el ancho del formulario */
+    box-sizing: border-box;
+}
+
+/* Estilos para mensajes flash con categorías usando variables */
+.flash-messages li.success {
+    background-color: var(--color-secundario); /* Usando variable definida */
+    color: var(--color-fondo-secundario);
+}
+
+.flash-messages li.danger {
+    background-color: var(--color-error); /* Usando variable para color de error */
+    color: var(--color-fondo-secundario);
+}
+
+/* Campos del formulario */
+.campo-formulario {
+    width: 100%; /* Ocupa todo el ancho del contenedor */
+    margin-bottom: var(--spacing-medium); /* Espacio entre campos */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Etiquetas */
+.campo-formulario label {
+    margin-bottom: var(--spacing-small);
+    font-weight: bold;
+    color: var(--color-texto-secundario);
+    font-family: var(--fuente-secundaria);
+}
+
+/* Campos de Entrada */
+.input-form {
+    width: 100%; /* Ocupa todo el ancho del campo */
+    padding: var(--spacing-small);
+    border: 1px solid var(--color-texto-secundario); /* Usando variable */
+    border-radius: var(--border-radius);
+    font-size: 1em;
+    font-family: var(--fuente-principal);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+    background-color: #fff;
+    color: var(--color-texto);
+}
+
+.input-form:focus {
+    border-color: var(--color-secundario);
+    box-shadow: 0 0 5px var(--color-secundario);
+    outline: none;
+}
+
+/* Botón de envío */
+.btn-submit {
+    width: 100%; /* Ocupa todo el ancho del formulario */
+    padding: var(--spacing-small);
+    background-color: var(--color-secundario);
+    border: none;
+    border-radius: var(--border-radius);
+    color: var(--color-fondo-secundario);
+    font-size: 1em;
+    cursor: pointer;
+    font-family: var(--fuente-principal);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: var(--color-hover);
+    transform: translateY(-2px);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+/* Enlaces adicionales */
+.olvido-contrasena a {
+    text-decoration: none;
+    color: var(--color-secundario);
+    font-family: var(--fuente-secundaria);
+    transition: color 0.3s ease;
+}
+
+.olvido-contrasena a:hover {
+    color: var(--color-hover-acento);
+}
+
+/* Centrar el enlace en el div .centrado */
+.centrado {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--spacing-medium);
+}
+
+/* Estilos Responsivos */
+
+/* Para dispositivos con ancho máximo de 600px (móviles) */
+@media (max-width: 600px) {
+    .formulario-registro {
+        padding: var(--spacing-medium); /* Reduce el padding en pantallas pequeñas */
+        margin: 40px auto; /* Ajusta márgenes para pantallas pequeñas */
+    }
+
+    .formulario-registro h2 {
+        font-size: 1.5em; /* Ajusta el tamaño de fuente */
+    }
+
+    .input-form {
+        font-size: 0.9em;
+        padding: calc(var(--spacing-small) - 2px);
+    }
+
+    .btn-submit {
+        font-size: 0.9em;
+        padding: calc(var(--spacing-small) - 2px);
+    }
+
+    .olvido-contrasena a {
+        font-size: 0.9em;
+    }
+}
+
+/* Para dispositivos con ancho entre 601px y 1024px (tablets) */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .formulario-registro {
+        padding: calc(var(--spacing-large) + 10px); /* Aumenta ligeramente el padding */
+        margin: 60px auto; /* Márgenes adecuadas */
+    }
+
+    .formulario-registro h2 {
+        font-size: 1.75em; /* Ajusta el tamaño de fuente */
+    }
+
+    .input-form {
+        font-size: 1em;
+        padding: var(--spacing-small);
+    }
+
+    .btn-submit {
+        font-size: 1em;
+        padding: var(--spacing-small);
+    }
+
+    .olvido-contrasena a {
+        font-size: 1em;
+    }
+}
+
+/* Para dispositivos con ancho superior a 1024px (computadoras de escritorio) */
+@media (min-width: 1025px) {
+    .formulario-registro {
+        padding: calc(var(--spacing-large) + 20px); /* Aumenta el padding para pantallas grandes */
+        margin: 60px auto; /* Márgenes adecuadas */
+    }
+
+    .formulario-registro h2 {
+        font-size: 2em; /* Ajusta el tamaño de fuente */
+    }
+
+    .input-form {
+        font-size: 1.1em;
+        padding: calc(var(--spacing-small) + 2px);
+    }
+
+    .btn-submit {
+        font-size: 1.1em;
+        padding: calc(var(--spacing-small) + 2px);
+    }
+
+    .olvido-contrasena a {
+        font-size: 1.1em;
+    }
+}

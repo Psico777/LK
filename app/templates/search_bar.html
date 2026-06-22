@@ -1,0 +1,33 @@
+<!-- app/templates/search_bar.html -->
+
+<div class="search-bar">
+    <form method="GET" action="{{ url_for('productos.buscar') }}">
+        <input type="text" id="search-input" name="search" placeholder="Buscar productos...">
+<div id="autocomplete-list" class="autocomplete-items"></div>
+
+        <select name="categoria">
+            <option value="">Todas las Categorías</option>
+            {% for categoria in categorias %}
+                <option value="{{ categoria }}" {% if categoria.lower() == request.args.get('categoria', '').strip().lower() %}selected{% endif %}>{{ categoria.capitalize() }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="subcategoria">
+            <option value="">Todas las Subcategorías</option>
+            {% for subcategoria in subcategorias %}
+                <option value="{{ subcategoria }}" {% if subcategoria.lower() == request.args.get('subcategoria', '').strip().lower() %}selected{% endif %}>{{ subcategoria.capitalize() }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="ordenar">
+            <option value="">Ordenar Por</option>
+            <option value="precio_asc" {% if sort_option == 'precio_asc' %}selected{% endif %}>Precio: Menor a Mayor</option>
+            <option value="precio_desc" {% if sort_option == 'precio_desc' %}selected{% endif %}>Precio: Mayor a Menor</option>
+            <option value="nombre_asc" {% if sort_option == 'nombre_asc' %}selected{% endif %}>Nombre: A a Z</option>
+            <option value="nombre_desc" {% if sort_option == 'nombre_desc' %}selected{% endif %}>Nombre: Z a A</option>
+        </select>
+
+        <button type="submit">Buscar</button>
+    </form>
+    <div id="autocomplete-list" class="autocomplete-items"></div>
+</div>

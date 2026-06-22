@@ -1,0 +1,57 @@
+<!-- app/templates/detalle_producto.html -->
+
+{% extends 'base.html' %}
+
+{% block titulo %}{{ producto.nombre }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/detalle_producto.css') }}">
+{% endblock %}
+
+{% block contenido %}
+<!-- Sección de Detalle de Producto -->
+<section class="detalle-producto">
+    <div class="imagen-producto">
+        <img src="{{ url_for('static', filename='img/productos/' ~ producto.imagen) }}" alt="{{ producto.nombre }}" loading="lazy">
+    </div>
+    <div class="informacion-producto">
+        <h2>{{ producto.nombre }}</h2>
+        <p>{{ producto.descripcion }}</p>
+        <p class="precio">Precio: S/.{{ '%.2f'|format(producto.precio) }}</p>
+        <p class="stock">Stock: {{ producto.stock }}</p>
+        
+        <!-- Selector de Cantidad -->
+        <div class="selector-cantidad">
+            <label for="cantidad">Cantidad:</label>
+            <div class="cantidad-controles">
+                <button type="button" class="btn-cantidad" id="decrementar-cantidad" aria-label="Disminuir cantidad">-</button>
+                <input type="number" id="cantidad" name="cantidad" value="1" min="1" max="{{ producto.stock }}" aria-describedby="cantidadHelp" readonly>
+                <button type="button" class="btn-cantidad" id="incrementar-cantidad" aria-label="Aumentar cantidad">+</button>
+            </div>
+            <small id="cantidadHelp">Máximo disponible: {{ producto.stock }}</small>
+        </div>
+        
+        <!-- Botones de Acción -->
+        <button 
+            aria-label="Agregar {{ producto.nombre }} al carrito" 
+            class="btn-agregar-carrito" 
+            data-nombre="{{ producto.nombre }}" 
+            data-precio="{{ '%.2f'|format(producto.precio) }}" 
+            data-stock="{{ producto.stock }}" 
+            data-id="{{ producto.id }}" 
+            data-vendedor_id="{{ producto.vendedor_id }}"
+            data-imagen="{{ producto.imagen }}">
+            Agregar al Carrito
+        </button>
+        <button aria-label="Añadir {{ producto.nombre }} a la lista de deseos" class="button-wishlist" data-producto-slug="{{ producto.slug }}">
+            Añadir a la Wishlist
+        </button>
+    </div>
+</section>
+
+<!-- Resto del contenido -->
+{% endblock %}
+
+{% block extra_js %}
+<!-- Incluye aquí cualquier JS adicional si es necesario -->
+{% endblock %}

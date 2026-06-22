@@ -1,0 +1,131 @@
+<!-- index.html -->
+
+{% extends "base.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}
+
+{% block contenido %}
+<!-- Sección Hero con Swiper -->
+<section id="hero" aria-label="Carrusel Principal">
+    <div class="swiper-container hero-swiper">
+        <div class="swiper-wrapper">
+            <!-- Slide 1 -->
+            <div class="swiper-slide slide" data-index="0" aria-hidden="false">
+                <div class="hero-content" data-aos="fade-down">
+                    <h1>Bienvenido a LK Store</h1>
+                    <p>Descubre nuestros productos más destacados y apoya nuestras iniciativas comunitarias.</p>
+                    <a href="{{ url_for('productos.productos_fisicos') }}" class="btn-cta">Ver Productos</a>
+                    <div class="side-images">
+                        <img src="{{ url_for('static', filename='img/LKOferta.jpg') }}" alt="Promoción Navideña" class="highlight-img" loading="lazy">
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="swiper-slide slide" data-index="1" aria-hidden="true">
+                <div class="hero-content" data-aos="fade-down">
+                    <h1>Productos Físicos</h1>
+                    <p>Compra productos físicos de alta calidad y contribuye a nuestras actividades de ayuda.</p>
+                    <a href="{{ url_for('productos.productos_fisicos') }}" class="btn-cta">Ver Productos Físicos</a>
+                    <div class="side-images">
+                        <img src="{{ url_for('static', filename='img/productos/perrr.jpg') }}" alt="Producto Perro con Sonido" loading="lazy">
+                        <img src="{{ url_for('static', filename='img/productos/dino-carros-x4.jpg') }}" alt="Producto Dino Carros X4" loading="lazy">
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="swiper-slide slide" data-index="2" aria-hidden="true">
+                <div class="hero-content" data-aos="fade-down">
+                    <h1>Productos Digitales</h1>
+                    <p>Explora nuestras ofertas en productos digitales y apoya nuestras causas sociales.</p>
+                    <a href="{{ url_for('productos.productos_digitales') }}" class="btn-cta">Ver Productos Digitales</a>
+                    <div class="side-images">
+                        <!-- Limitar a dos imágenes para mantener la proporción -->
+                        <img src="{{ url_for('static', filename='img/productos/netfr.png') }}" alt="Netflix" loading="lazy">
+                        <img src="{{ url_for('static', filename='img/productos/primr.jpeg') }}" alt="Amazon Prime" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Paginación Hero -->
+        <div class="swiper-pagination hero-swiper-pagination"></div>
+    </div>
+</section>
+
+<!-- Sección Productos Destacados -->
+<section id="productos-destacados" aria-label="Productos Destacados">
+    <h2>Productos Destacados</h2>
+    <div class="swiper-container productos-swiper">
+        <div class="swiper-wrapper">
+            <!-- Producto 1 -->
+            <div class="swiper-slide producto" data-aos="fade-up" data-aos-delay="200">
+                <img src="{{ url_for('static', filename='img/productos/perrr.jpg') }}" alt="Producto Perro con Sonido" loading="lazy">
+                <h3>Perro con Sonido</h3>
+                <p>S/. 20.00</p>
+                <a href="#" class="btn-agregar-carrito" data-nombre="Perro con Sonido" data-precio="20.00" data-stock="10">Agregar al Carrito</a>
+            </div>
+            <!-- Producto 3 -->
+            <div class="swiper-slide producto" data-aos="fade-up" data-aos-delay="600">
+                <img src="{{ url_for('static', filename='img/productos/hbor.jpg') }}" alt="Producto HBO Max" loading="lazy">
+                <h3>HBO Max</h3>
+                <p>S/. 8.00</p>
+                <a href="#" class="btn-agregar-carrito" data-nombre="HBO Max" data-precio="8.00" data-stock="15">Agregar al Carrito</a>
+            </div>
+            <!-- Producto 4 -->
+            <div class="swiper-slide producto" data-aos="fade-up" data-aos-delay="800">
+                <img src="{{ url_for('static', filename='img/productos/primr.jpg') }}" alt="Producto Amazon Prime" loading="lazy">
+                <h3>Amazon Prime</h3>
+                <p>S/. 10.00</p>
+                <a href="#" class="btn-agregar-carrito" data-nombre="Amazon Prime" data-precio="10.00" data-stock="12">Agregar al Carrito</a>
+            </div>
+            <!-- Producto 5 -->
+            <div class="swiper-slide producto" data-aos="fade-up" data-aos-delay="800">
+                <img src="{{ url_for('static', filename='img/productos/netfr.jpg') }}" alt="Producto Netflix" loading="lazy">
+                <h3>Netflix Premiun</h3>
+                <p>S/. 12.00</p>
+                <a href="#" class="btn-agregar-carrito" data-nombre="Netflix" data-precio="12.00" data-stock="12">Agregar al Carrito</a>
+            </div>
+        </div>
+        <!-- Paginación Productos Destacados -->
+        <div class="swiper-pagination productos-swiper-pagination"></div>
+    </div>
+</section>
+
+<!-- Sección Actividades de Navidad -->
+<section id="actividades-navidad" aria-label="Actividades de Navidad" data-aos="fade-up">
+    <h2>Actividades 2024</h2>
+    <div class="actividades-container">
+        <!-- Actividad 1 -->
+        <div class="actividad" data-aos="flip-left">
+            <img src="{{ url_for('static', filename='img/actividad1.jpg') }}" alt="Chocolatada Solidaria" loading="lazy">
+            <h3>Chocolatada Solidaria</h3>
+            <p>Disfruta de una deliciosa chocolatada y ayuda a los niños necesitados.</p>
+            <a href="#" class="btn-actividad">Más Información</a>
+        </div>
+        <!-- Actividad 2 -->
+        <div class="actividad" data-aos="flip-left">
+            <img src="{{ url_for('static', filename='img/actividad2.jpeg') }}" alt="Donaciones de Juguetes" loading="lazy">
+            <h3>Donaciones de Juguetes</h3>
+            <p>Contribuye con juguetes para alegrar la Navidad de muchos niños.</p>
+            <a href="#" class="btn-actividad">Más Información</a>
+        </div>
+    </div>
+</section>
+
+<!-- Sección Suscripción al Boletín (Newsletter) -->
+<section id="newsletter" aria-label="Suscripción al Boletín">
+    <h2>Suscríbete a Nuestro Boletín</h2>
+    <p>Recibe las últimas novedades y promociones directamente en tu correo electrónico.</p>
+    <form id="newsletter-form">
+        <input type="email" id="newsletter-email" name="email" placeholder="Ingresa tu correo electrónico" required>
+        <button type="submit" class="btn-suscribirse">Suscribirse</button>
+    </form>
+</section>
+
+<!-- Contenedor para Notificaciones -->
+<div id="notificacion-container" aria-live="polite" aria-atomic="true"></div>
+
+{% endblock %}

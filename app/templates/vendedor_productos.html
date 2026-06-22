@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block titulo %}Mis Productos{% endblock %}
+{% block contenido %}
+<section class="vendedor-productos">
+    <h2>Mis Productos</h2>
+    
+    <!-- Formulario para Añadir Producto -->
+    <form method="POST" enctype="multipart/form-data" action="{{ url_for('gestionar_productos_vendedor') }}">
+        {{ form.hidden_tag() }}
+        
+        <h3>Añadir Nuevo Producto</h3>
+        
+        <div class="form-group">
+            {{ form.nombre.label }}
+            {{ form.nombre(class="form-control") }}
+            {% for error in form.nombre.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.descripcion.label }}
+            {{ form.descripcion(class="form-control") }}
+            {% for error in form.descripcion.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.precio.label }}
+            {{ form.precio(class="form-control") }}
+            {% for error in form.precio.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.categoria.label }}
+            {{ form.categoria(class="form-control") }}
+            {% for error in form.categoria.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.stock.label }}
+            {{ form.stock(class="form-control") }}
+            {% for error in form.stock.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            {{ form.imagen.label }}
+            {{ form.imagen(class="form-control") }}
+            {% for error in form.imagen.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="form-group">
+            <button type="submit" class="btn-submit">Añadir Producto</button>
+        </div>
+    </form>
+
+    <!-- Tabla de Productos Existentes -->
+    <h3>Mis Productos Existentes</h3>
+    <table class="tabla-productos">
+        <thead>
+            <tr>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Precio</th>
+                <th>Categoría</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for producto in productos %}
+            <tr>
+                <td><img src="{{ url_for('static', filename='img/productos/' ~ producto.imagen) }}" alt="{{ producto.nombre }}" class="img-producto"></td>
+                <td>{{ producto.nombre }}</td>
+                <td>{{ producto.descripcion }}</td>
+                <td>S/.{{ '%.2f'|format(producto.precio) }}</td>
+                <td>{{ producto.categoria.capitalize() }}</td>
+                <td>{{ producto.stock }}</td>
+                <td>
+                    <a href="{{ url_for('editar_producto_vendedor', producto_id=producto.id) }}" class="btn-editar">Editar</a>
+                    <a href="{{ url_for('eliminar_producto_vendedor', producto_id=producto.id) }}" class="btn-eliminar" onclick="return confirm('¿Estás seguro de eliminar este producto?');">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

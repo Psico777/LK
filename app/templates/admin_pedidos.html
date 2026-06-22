@@ -1,0 +1,48 @@
+<!-- app/templates/admin_pedidos.html -->
+
+{% extends "base.html" %}
+
+{% block title %}Gestionar Pedidos{% endblock %}
+
+{% block contenido %}
+<div class="container">
+    <h1 class="text-center">Pedidos Pendientes</h1>
+    {% if pedidos %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Producto</th>
+                    <th>Comprador</th>
+                    <th>Precio</th>
+                    <th>Cantidad</th>
+                    <th>Fecha</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pedido in pedidos %}
+                    <tr>
+                        <td>{{ pedido.id }}</td>
+                        <td>{{ pedido.nombre_producto }}</td>
+                        <td>{{ pedido.comprador }}</td>
+                        <td>S/.{{ pedido.precio }}</td>
+                        <td>{{ pedido.cantidad }}</td>
+                        <td>{{ pedido.fecha }}</td>
+                        <td>
+                            <form action="{{ url_for('admin.aprobar_pedido', pedido_id=pedido.id) }}" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-success btn-sm">Aprobar</button>
+                            </form>
+                            <form action="{{ url_for('admin.rechazar_pedido', pedido_id=pedido.id) }}" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-danger btn-sm">Rechazar</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No hay pedidos pendientes.</p>
+    {% endif %}
+</div>
+{% endblock %}

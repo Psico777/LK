@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Carrito de Compras{% endblock %}
+
+{% block contenido %}
+<section id="carrito">
+    <h2>Tu Carrito de Compras</h2>
+    <div class="carrito-contenedor">
+        <div id="carrito-contenido">
+            <!-- Aquí se cargará el contenido del carrito mediante JavaScript -->
+        </div>
+    </div>
+    <!-- El botón de pago solo se muestra si hay productos en el carrito -->
+    <div id="boton-pago" style="display: none;">
+        <button onclick="carritoFunciones.pagarConYape()" class="btn-pagar">Pagar ahora con Yape</button>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pagar-ahora.css') }}">
+{% endblock %}

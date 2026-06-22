@@ -1,0 +1,219 @@
+<!-- app/templates/registro.html -->
+
+{% extends 'base.html' %}
+
+{% block titulo %}Registro{% endblock %}
+
+{% block contenido %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/registro.css') }}">
+
+<section class="formulario-registro" aria-labelledby="titulo-registro">
+    <h2 id="titulo-registro">Registro de Usuario</h2>
+    
+    <!-- Mensajes Flash -->
+    {% if get_flashed_messages() %}
+        <ul class="flash-messages">
+            {% for message in get_flashed_messages(with_categories=true) %}
+                <li class="{{ message[0] }}">{{ message[1] }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    
+    <form method="POST" class="registro-form">
+        {{ form.hidden_tag() }}
+        
+        <div class="campo-formulario">
+            {{ form.nombre.label }}
+            {{ form.nombre(class="input-form") }}
+            {% for error in form.nombre.errors %}
+                <span class="error-message">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="campo-formulario">
+            {{ form.apellidos.label }}
+            {{ form.apellidos(class="input-form") }}
+            {% for error in form.apellidos.errors %}
+                <span class="error-message">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="campo-formulario">
+            {{ form.email.label }}
+            {{ form.email(class="input-form") }}
+            {% for error in form.email.errors %}
+                <span class="error-message">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="campo-formulario">
+            {{ form.password.label }}
+            {{ form.password(class="input-form") }}
+            {% for error in form.password.errors %}
+                <span class="error-message">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="campo-formulario">
+            {{ form.confirm_password.label }}
+            {{ form.confirm_password(class="input-form") }}
+            {% for error in form.confirm_password.errors %}
+                <span class="error-message">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="campo-formulario">
+            {{ form.phone_number.label }}
+            {{ form.phone_number(class="input-form") }}
+            {% for error in form.phone_number.errors %}
+                <span class="error-message">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="campo-formulario">
+            {{ form.sex.label }}
+            {{ form.sex(class="input-form") }}
+            {% for error in form.sex.errors %}
+                <span class="error-message">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <!-- Campos de Dirección -->
+        <div class="campo-formulario">
+            {{ form.pais.label }}
+            {{ form.pais(class="input-form", readonly=true) }}
+        </div>
+        
+        <div class="campo-formulario">
+            {{ form.region.label }}
+            {{ form.region(id="region", class="input-form") }}
+            {% for error in form.region.errors %}
+                <span class="error-message">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="campo-formulario">
+            {{ form.provincia.label }}
+            {{ form.provincia(id="provincia", class="input-form") }}
+            {% for error in form.provincia.errors %}
+                <span class="error-message">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="campo-formulario">
+            {{ form.ciudad.label }}
+            {{ form.ciudad(id="ciudad", class="input-form") }}
+            {% for error in form.ciudad.errors %}
+                <span class="error-message">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="campo-formulario">
+            {{ form.direccion.label }}
+            {{ form.direccion(class="input-form") }}
+            {% for error in form.direccion.errors %}
+                <span class="error-message">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="campo-formulario">
+            {{ form.referencia.label }}
+            {{ form.referencia(class="input-form") }}
+            {% for error in form.referencia.errors %}
+                <span class="error-message">{{ error }}</span>
+            {% endfor %}
+        </div>
+        
+        <div class="campo-formulario">
+            {{ form.submit(class="btn-submit") }}
+        </div>
+    </form>
+    
+    <div class="centrado">
+        <p>¿Ya tienes una cuenta? <a href="{{ url_for('usuarios.login') }}" class="olvido-contrasena">Inicia Sesión</a></p>
+    </div>
+</section>
+
+<!-- JavaScript para manejar las direcciones dinámicas -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function(){
+        // Función para cargar regiones al cargar la página
+        function cargarRegiones(){
+            $.ajax({
+                url: '/usuarios/regiones',
+                type: 'GET',
+                success: function(data){
+                    var regionSelect = $('#region');
+                    regionSelect.empty();
+                    regionSelect.append('<option value="">Seleccione Región</option>');
+                    $.each(data, function(index, region){
+                        regionSelect.append('<option value="' + region + '">' + region + '</option>');
+                    });
+                },
+                error: function(xhr, status, error){
+                    console.error('Error al cargar regiones:', error);
+                }
+            });
+        }
+
+        // Cargar regiones al cargar la página
+        cargarRegiones();
+
+        // Cargar provincias cuando se selecciona una región
+        $('#region').change(function(){
+            var region = $(this).val();
+            if(region){
+                $.ajax({
+                    url: '/usuarios/provincias/' + encodeURIComponent(region),
+                    type: 'GET',
+                    success: function(data){
+                        var provinciaSelect = $('#provincia');
+                        provinciaSelect.empty();
+                        provinciaSelect.append('<option value="">Seleccione Provincia</option>');
+                        $.each(data, function(index, provincia){
+                            provinciaSelect.append('<option value="' + provincia + '">' + provincia + '</option>');
+                        });
+                        $('#ciudad').empty();
+                        $('#ciudad').append('<option value="">Seleccione Ciudad</option>');
+                    },
+                    error: function(xhr, status, error){
+                        console.error('Error al cargar provincias:', error);
+                    }
+                });
+            } else {
+                $('#provincia').empty();
+                $('#provincia').append('<option value="">Seleccione Provincia</option>');
+                $('#ciudad').empty();
+                $('#ciudad').append('<option value="">Seleccione Ciudad</option>');
+            }
+        });
+
+        // Cargar ciudades cuando se selecciona una provincia
+        $('#provincia').change(function(){
+            var region = $('#region').val();
+            var provincia = $(this).val();
+            if(region && provincia){
+                $.ajax({
+                    url: '/usuarios/ciudades/' + encodeURIComponent(region) + '/' + encodeURIComponent(provincia),
+                    type: 'GET',
+                    success: function(data){
+                        var ciudadSelect = $('#ciudad');
+                        ciudadSelect.empty();
+                        ciudadSelect.append('<option value="">Seleccione Ciudad</option>');
+                        $.each(data, function(index, ciudad){
+                            ciudadSelect.append('<option value="' + ciudad + '">' + ciudad + '</option>');
+                        });
+                    },
+                    error: function(xhr, status, error){
+                        console.error('Error al cargar ciudades:', error);
+                    }
+                });
+            } else {
+                $('#ciudad').empty();
+                $('#ciudad').append('<option value="">Seleccione Ciudad</option>');
+            }
+        });
+    });
+</script>
+{% endblock %}

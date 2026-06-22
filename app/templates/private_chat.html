@@ -1,0 +1,49 @@
+<!-- app/templates/private_chat.html -->
+
+{% extends "base.html" %}
+{% block contenido %}
+<h2>Chat Privado con {{ other_user.nombre }}</h2>
+<div id="chat">
+    <ul id="messages">
+        {% for message in messages %}
+            <li><strong>{{ message.sender.nombre }}:</strong> {{ message.content }}</li>
+        {% endfor %}
+    </ul>
+</div>
+<form id="chat-form">
+    <input type="text" id="message" autocomplete="off" placeholder="Escribe tu mensaje...">
+    <button type="submit">Enviar</button>
+</form>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.1/socket.io.min.js"></script>
+<script type="text/javascript">
+    var socket = io();
+
+    var sender_id = {{ current_user.id }};
+    var recipient_id = {{ other_user.id }};
+    var conversation_id = {{ conversation.id }};
+
+    socket.emit('join_private', {'conversation_id': conversation_id});
+
+    socket.on('new_private_message', function(data){
+        if(data.conversation_id === conversation_id){
+            var li = document.createElement("li");
+            li.innerHTML = "<strong>" + data.sender_id + ":</strong> " + data.message;
+            document.getElementById("messages").appendChild(li);
+        }
+    });
+
+    document.getElementById('chat-form').addEventListener('submit', function(e){
+        e.preventDefault();
+        var message = document.getElementById('message').value;
+        socket.emit('private_message', {
+            'message': message,
+            'recipient_id': recipient_id,
+            'conversation_id': conversation_id
+        });
+        document.getElementById('message').value = '';
+    });
+</script>
+{% endblock %}

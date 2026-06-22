@@ -1,0 +1,180 @@
+/* =========================
+   Estilos Mejorados para la Barra de Búsqueda
+========================= */
+
+/* Contenedor Principal de la Barra de Búsqueda */
+.search-bar {
+    width: 100%;
+    max-width: 900px;
+    margin: var(--spacing-large) auto;
+    background-color: var(--color-fondo-secundario);
+    padding: var(--spacing-medium);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-medium);
+    position: relative; /* Necesario para posicionar el autocomplete */
+}
+
+/* Formulario de Búsqueda */
+.search-bar form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-medium);
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Campos de Entrada y Selección */
+.search-bar input[type="text"],
+.search-bar select {
+    padding: 12px 15px;
+    border: 1px solid var(--color-texto-secundario);
+    border-radius: var(--border-radius);
+    flex: 1 1 200px;
+    font-size: 1rem;
+    font-family: var(--fuente-principal);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.search-bar input[type="text"]:focus,
+.search-bar select:focus {
+    border-color: var(--color-primario);
+    outline: none;
+    box-shadow: 0 0 5px var(--color-primario);
+}
+
+/* Botón de Búsqueda */
+.search-bar button {
+    padding: 12px 25px;
+    background: var(--gradient-primario);
+    border: none;
+    color: var(--color-fondo-secundario);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: var(--fuente-principal);
+    font-weight: bold;
+    transition: background 0.3s, transform 0.3s;
+    flex: 1 1 auto;
+    min-width: 120px;
+}
+
+.search-bar button:hover {
+    background: var(--gradient-acento);
+    transform: scale(1.05);
+}
+
+/* Autocompletado */
+.autocomplete-items {
+    position: absolute;
+    border: 1px solid var(--color-texto-secundario);
+    border-top: none;
+    z-index: 999;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    background-color: var(--color-fondo-secundario);
+    max-height: 200px;
+    overflow-y: auto;
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    box-shadow: var(--box-shadow);
+    display: block;
+    visibility: visible;
+}
+
+.autocomplete-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    font-family: var(--fuente-principal);
+    color: var(--color-texto);
+    background-color: var(--color-fondo-secundario);
+    transition: background-color 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.autocomplete-item:hover {
+    background-color: var(--color-hover);
+    color: var(--color-fondo-secundario);
+}
+
+/* Placeholder estilizado */
+.search-bar input::placeholder {
+    color: var(--color-texto-secundario);
+    font-style: italic;
+}
+
+/* =========================
+   Estilos Responsivos Mejorados
+========================= */
+
+/* Pantallas medianas (tablets) */
+@media (max-width: 1024px) {
+    .search-bar form {
+        flex-direction: row;
+        gap: var(--spacing-small);
+    }
+
+    .search-bar input[type="text"] {
+        flex: 2 1 60%;
+    }
+
+    .search-bar select {
+        flex: 1 1 20%;
+    }
+
+    .search-bar button {
+        flex: 1 1 20%;
+    }
+}
+
+/* Pantallas pequeñas (móviles) */
+@media (max-width: 768px) {
+    .search-bar form {
+        flex-direction: column;
+        gap: var(--spacing-small);
+    }
+
+    .search-bar input[type="text"],
+    .search-bar select,
+    .search-bar button {
+        width: 100%;
+        flex: unset;
+    }
+
+    .search-bar button {
+        min-width: unset;
+    }
+}
+
+/* Pantallas muy pequeñas (móviles pequeños) */
+@media (max-width: 480px) {
+    .search-bar {
+        padding: var(--spacing-small);
+        gap: var(--spacing-small);
+    }
+
+    .search-bar form {
+        gap: var(--spacing-small);
+    }
+
+    .search-bar input[type="text"] {
+        font-size: 0.9rem;
+        padding: 10px 12px;
+    }
+
+    .search-bar select {
+        font-size: 0.9rem;
+        padding: 10px 12px;
+    }
+
+    .search-bar button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
